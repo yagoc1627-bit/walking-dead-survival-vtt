@@ -1,0 +1,18 @@
+ce h2,#survivorWorkspace h3{color:var(--sheet-ink)}
+#survivorWorkspace .eyebrow{color:var(--sheet-red);font-family:Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.14em;text-shadow:0 1px #fff5}
+#survivorWorkspace .muted,#survivorWorkspace .hint,#survivorWorkspace .identity-title p{color:var(--sheet-muted)}
+#survivorWorkspace .identity{grid-template-columns:minmax(260px,.85fr) minmax(0,2fr);gap:14px;margin-bottom:12px;border:2px solid var(--sheet-red);border-radius:1px;padding:12px;background:linear-gradient(135deg,#34312b,#24221f);box-shadow:inset 0 0 0 3px #161512,0 5px 14px #0007;color:#e1ddce}
+#survivorWorkspace .identity:before{inset:5px;border:1px solid #aaa18d55}
+#survivorWorkspace .identity-title{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+#survivorWorkspace .identity-title h2{font:700 22px/1.08 Georgia,"Times New Roman",serif;color:#e2ddcd;margin:7px 0}
+#survivorWorkspace .identity-title p{font-size:11px;color:#c1bba9;margin:0;max-width:260px}
+#survivorWorkspace .identity-fields{align-content:center;gap:8px 10px}
+#survivorWorkspace .identity-fields>label,#survivorWorkspace .roll-options label,#survivorWorkspace .block-label{color:#d2ccbb;font:800 9px/1.25 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;min-width:0}
+#survivorWorkspace input:not([type=checkbox]),#survivorWorkspace textarea,#survivorWorkspace select{background:#e1dccd;color:#302d28;border:1px solid #716a5d;border-radius:1px;box-shadow:inset 0 1px 3px #0002;font:13px/1.35 Georgia,"Times New Roman",serif;padding:8px 9px}
+#survivorWorkspace input::placeholder,#survivorWorkspace textarea::placeholder{color:#827d71;opacity:1}
+#survivorWorkspace input:focus,#survivorWorkspace textarea:focus,#survivorWorkspace select:focus{outline:2px solid #a76546;outline-offset:1px;border-color:#762a30;box-shadow:0 0 0 3px #762a3022}
+#survivorWorkspace .inline-field{align-items:stretch}
+#survivorWorkspace .toggle{color:#dfd9c8;font-size:9px;letter-spacing:0;text-transform:none;white-space:nowrap}
+#survivorWorkspace .toggle input{accent-color:#762a30}
+#survivorWorkspace .portrait-frame{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;border:1px solid #c2b797;background:radial-gradient(ellipse at 50% 38%,#625b4b 0 20%,transparent 21%),radial-gradient(ellipse at 50% 96%,#514a3c 0 44%,transparent 45%),repeating-linear-gradient(135deg,#302e29 0 7px,#39352f 7px 14px);box-shadow:inset 0 0 0 3px #171613,0 2px 7px #0009;color:#d0c7b1}
+#survivorWorkspace .

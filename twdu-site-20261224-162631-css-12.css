@@ -1,0 +1,19 @@
+pc-portrait{width:112px;height:158px;flex:0 0 auto}
+#survivorWorkspace .portrait-frame img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+#survivorWorkspace .portrait-empty{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 4px 34px;text-align:center;font:700 9px/1.3 Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.12em;color:#d4cbb4;text-shadow:0 1px 3px #000}
+#survivorWorkspace .portrait-empty:before,#survivorWorkspace .portrait-empty:after{content:"";position:absolute;top:27%;width:4px;height:4px;border-radius:50%;background:#d3c8ad;box-shadow:0 0 8px #e7d6b1}
+#survivorWorkspace .portrait-empty:before{left:38%}#survivorWorkspace .portrait-empty:after{right:38%}
+#survivorWorkspace .portrait-picker,#survivorWorkspace .portrait-remove{position:absolute;z-index:2;bottom:5px;max-width:calc(100% - 10px);border:1px solid #aaa18d;border-radius:1px;padding:4px 5px;background:#191815eF;color:#eee7d5;text-align:center;font:700 8px/1.1 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
+#survivorWorkspace .portrait-picker{left:5px;right:5px}
+#survivorWorkspace .portrait-remove{bottom:25px;right:5px;background:#762a30;color:#fff;border-color:#b17b6a}
+#survivorWorkspace .portrait-frame:focus-within .portrait-picker,#survivorWorkspace .portrait-picker:hover,#survivorWorkspace .portrait-remove:hover{background:#762a30;color:#fff}
+#survivorWorkspace .section-head{position:relative;z-index:1;align-items:center;border-bottom:1px solid #7b7466;padding-bottom:8px;margin-bottom:10px}
+#survivorWorkspace .section-head h2,#survivorWorkspace .panel>h2,#survivorWorkspace .roller-panel h2{font:700 18px/1.15 Georgia,"Times New Roman",serif;color:var(--sheet-ink);margin:4px 0 0}
+#survivorWorkspace .section-head .hint{font-size:10px;text-align:right}
+#survivorWorkspace .ability-panel{padding:12px 14px;margin-bottom:12px}
+#survivorWorkspace .ability-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #797264;background:#b8b2a1}
+#survivorWorkspace .attribute-card{min-width:0;border:0;border-right:1px solid #777165;border-bottom:1px solid #777165;border-radius:0;background:linear-gradient(145deg,#d0cbbb,#bcb6a5);box-shadow:inset 0 0 0 2px #fff2;overflow:hidden}
+#survivorWorkspace .attribute-card:nth-child(4n){border-right:0}
+#survivorWorkspace .attribute-card:nth-last-child(-n+4){border-bottom:0}
+#survivorWorkspace .attribute-head{min-height:36px;padding:6px 8px;background:linear-gradient(90deg,#332f29,#484237);border-bottom:1px solid #8c806a;color:#eee7d7}
+#survivorWorkspace 
