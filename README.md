@@ -28,4 +28,4 @@ Não é um port integral do Foundry VTT nem do sistema inteiro. Não há invent�
 
 ## Créditos e licença
 
-Este protótipo é distribuído sob GPL-3.0; veja [NOTICE.md](NOTICE.md) e [LICENSE](LICENSE). O sistema de referência está em [DrOgres/twdu](https://github.com/DrOgres/twdu). Extensão comunitária não oficial.
+Este protótipo é distribuído sob GPL-3.0; veja [NOTICE.md](NOTICE.md) e [licença GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.txt). O sistema de referência está em [DrOgres/twdu](https://github.com/DrOgres/twdu). Extensão comunitária não oficial.
