@@ -1,0 +1,21 @@
+ata-tab="bioNotes" role="tab" aria-selected="false">Biografia & notas</button>
+  </nav>
+  <section class="tab-pane active" data-pane="main" role="tabpanel">
+    <div class="columns">
+      <div class="main-col">
+        <section class="panel stats-panel"><div class="section-head"><div><div class="eyebrow">CONDIÇÃO</div><h2>Estado do sobrevivente</h2></div></div>
+          <div class="resource-grid">
+            <label class="resource health"><span>Saúde</span><select name="health.value" aria-label="Saúde"><option value="3">Ileso — 3</option><option value="2">Machucado — 2</option><option value="1">Ferido — 1</option><option value="0">Quebrado — 0</option></select></label>
+            <label class="resource"><span>Estresse</span><div class="stepper"><button type="button" data-step="stress.value" data-delta="-1" aria-label="Diminuir estresse">−</button><input name="stress.value" type="number" min="0" max="10" value="0" aria-label="Estresse"><button type="button" data-step="stress.value" data-delta="1" aria-label="Aumentar estresse">+</button></div><small>Quantidade de dados de estresse</small></label>
+            <label class="resource"><span>Experiência</span><input name="experience.value" type="number" min="0" max="999" value="0"></label>
+          </div>
+        </section>
+        <section class="panel injuries-panel"><div class="section-head"><div><div class="eyebrow">CONSEQUÊNCIAS</div><h2>Ferimentos críticos</h2></div><button class="button small-button" type="button" data-add="injury">＋ Adicionar ferimento</button></div><div id="injuriesList" class="entry-list"></div></section>
+        <section class="panel roll-panel"><div class="section-head"><div><div class="eyebrow">YEAR ZERO ENGINE</div><h2>Rolagem de dados</h2></div></div>
+          <p class="muted small">Atributo + perícia + dados de equipamento. O estresse atual adiciona dados de estresse.</p>
+          <div class="roll-options"><label>Dados de equipamento extras <input id="gearDice" type="number" min="0" max="12" value="0"></label><label>Bônus de situação <input id="bonusDice" type="number" min="0" max="12" value="0"></label></div>
+        </section>
+      </div>
+      <aside class="side-col">
+        <section class="panel roller-panel"><div class="eyebrow">RESULTADO</div><h2>Última rolagem</h2><div id="rollResult" class="roll-result empty">Escolha um atributo ou perícia para testar.</div><div id="rollDice" class="dice-row"></div><div class="roll-actions"><button id="pushBtn" class="button primary" disabled>Forçar rolagem</button><span id="pushHint" class="hint">Dados de atributo/equipamento podem ser rolados novamente.</span></div><div id="rollHistory" class="history"></div></section>
+   
