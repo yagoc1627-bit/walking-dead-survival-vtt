@@ -1,4 +1,16 @@
-turn { id: npcId(), name: "Novo NPC", background: "", description: "", portrait: "", health: 3, skills: Object.fromEntries(NPC_SKILLS.map(([k]) => [k, "base"])), issues: [], inventory: [] };
+ento", vehicle: "Veículo" };
+let npcBook = { version: 1, selectedId: null, npcs: [] };
+let npcSaveTimer = null, npcEditing = null, npcMode = false;
+let currentRole = "UNKNOWN", roleEpoch = 0, npcOwnerId = null;
+const explicitTestMode = () => window.__TWDU_TEST_MODE__ === true && ["GM", "PLAYER"].includes(window.__TWDU_TEST_ROLE__);
+function hasGmAccess() { return currentRole === "GM" && Boolean(obr || explicitTestMode()); }
+const npcCurrent = () => hasGmAccess() ? npcBook.npcs.find(n => n.id === npcBook.selectedId) || null : null;
+function npcStorageKey() { return `${NPC_STORAGE_PREFIX}${encodeURIComponent(npcOwnerId || "test-gm")}`; }
+function clearNpcMemory() { clearTimeout(npcSaveTimer); npcBook = { version: 1, selectedId: null, npcs: [] }; npcEditing = null; }
+const npcCleanText = (v, max = 2000) => String(v ?? "").slice(0, max);
+const npcId = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 9)}`;
+function defaultNpc() {
+  return { id: npcId(), name: "Novo NPC", background: "", description: "", portrait: "", health: 3, skills: Object.fromEntries(NPC_SKILLS.map(([k]) => [k, "base"])), issues: [], inventory: [] };
 }
 function normalizeNpcEntry(raw, kind) {
   const id = npcCleanText(raw?.id || npcId(), 80);
@@ -24,20 +36,4 @@ function normalizeNpc(raw) {
   const rawSkills = raw.skills || raw.system?.skills || {};
   for (const [key] of NPC_SKILLS) {
     const level = rawSkills[key]?.level ?? rawSkills[key] ?? "base";
-    base.skills[key] = Object.hasOwn(NPC_LEVELS, level) ? level : "base";
-  }
-  const issueRows = Array.isArray(raw.issues) ? raw.issues : [];
-  const itemRows = Array.isArray(raw.inventory) ? raw.inventory : Array.isArray(raw.items) ? raw.items.filter(i => ["weapon", "armor", "gear", "vehicle"].includes(i?.type)) : [];
-  base.issues = issueRows.slice(0, 100).map(x => normalizeNpcEntry(x, "issue"));
-  base.inventory = itemRows.slice(0, 100).map(x => normalizeNpcEntry(x, x?.type));
-  return base;
-}
-function normalizeNpcBook(raw) {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { version: 1, selectedId: null, npcs: [] };
-  const rows = Array.isArray(raw.npcs) ? raw.npcs.slice(0, 100).map(normalizeNpc) : [];
-  const selectedId = rows.some(n => n.id === raw.selectedId) ? raw.selectedId : (rows[0]?.id || null);
-  return { version: 1, selectedId, npcs: rows };
-}
-function makeNode(tag, className, text) {
-  const node = document.createElement(tag);
-  if
+    base.skill

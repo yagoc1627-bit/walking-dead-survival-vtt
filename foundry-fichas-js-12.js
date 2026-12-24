@@ -18,16 +18,19 @@ async function connectOwlbear() {
     q("#embedNotice").hidden = false; q("#embedNotice").textContent = "Modo navegador: fichas de NPC desativadas fora do Owlbear.";
   }
 }
-async function refreshRoleAccess() {
-  const epoch = ++roleEpoch, previousRole = currentRole, previousOwner = npcOwnerId, previousMode = wantedNpcMode || npcMode;
-  currentRole = "UNKNOWN"; npcOwnerId = null;
-  setNpcMode(false, false); q("#npcModeBtn").hidden = true;
-  let nextRole = "UNKNOWN", nextOwner = null;
-  try {
-    if (obr) {
-      nextRole = await obr.player.getRole();
-      if (nextRole === "GM") nextOwner = String(obr.player.id || await obr.player.getId() || "");
-      if (nextRole === "GM" && !nextOwner) throw new Error("ID do mestre indisponível");
-    } else if (explicitTestMode()) {
-      nextRole = window.__TWDU_TEST_ROLE__;
-  
+let npcDialogRoleGuardVisibility = null;
+function hideNpcEditorForRoleCheck() {
+  const dialog = q("#npcEditorDialog");
+  if (npcDialogRoleGuardVisibility === null) npcDialogRoleGuardVisibility = dialog.style.visibility;
+  dialog.style.visibility = "hidden";
+}
+function restoreNpcEditorAfterGmCheck() {
+  const dialog = q("#npcEditorDialog");
+  if (npcDialogRoleGuardVisibility !== null) dialog.style.visibility = npcDialogRoleGuardVisibility;
+  npcDialogRoleGuardVisibility = null;
+}
+function clearNpcEditorForNonGm() {
+  const dialog = q("#npcEditorDialog");
+  if (dialog.open) dialog.close();
+  restoreNpcEditorAfterGmCheck();
+  q("#npcDialogFields")

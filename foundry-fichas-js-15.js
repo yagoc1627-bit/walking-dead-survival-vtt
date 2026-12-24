@@ -1,4 +1,20 @@
- (className) node.className = className;
+s[key] = Object.hasOwn(NPC_LEVELS, level) ? level : "base";
+  }
+  const issueRows = Array.isArray(raw.issues) ? raw.issues : [];
+  const itemRows = Array.isArray(raw.inventory) ? raw.inventory : Array.isArray(raw.items) ? raw.items.filter(i => ["weapon", "armor", "gear", "vehicle"].includes(i?.type)) : [];
+  base.issues = issueRows.slice(0, 100).map(x => normalizeNpcEntry(x, "issue"));
+  base.inventory = itemRows.slice(0, 100).map(x => normalizeNpcEntry(x, x?.type));
+  return base;
+}
+function normalizeNpcBook(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { version: 1, selectedId: null, npcs: [] };
+  const rows = Array.isArray(raw.npcs) ? raw.npcs.slice(0, 100).map(normalizeNpc) : [];
+  const selectedId = rows.some(n => n.id === raw.selectedId) ? raw.selectedId : (rows[0]?.id || null);
+  return { version: 1, selectedId, npcs: rows };
+}
+function makeNode(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
   if (text !== undefined && text !== null) node.textContent = String(text);
   return node;
 }
@@ -31,25 +47,4 @@ async function loadNpcBook() {
       if (legacy) localStorage.setItem(npcStorageKey(), JSON.stringify(npcBook));
     }
   } catch (err) { console.warn("Coleção NPC local indisponível; dados de origem preservados", err); }
-  if (hasGmAccess()) renderNpcBook();
-}
-function renderNpcBook() {
-  if (!hasGmAccess()) { clearNpcMemory(); return; }
-  const select = q("#npcSelect"), selectValue = npcBook.selectedId;
-  select.replaceChildren();
-  for (const npc of npcBook.npcs) {
-    const option = document.createElement("option"); option.value = npc.id; option.textContent = npc.name || "NPC sem nome"; select.append(option);
-  }
-  if (selectValue && npcBook.npcs.some(n => n.id === selectValue)) select.value = selectValue;
-  const npc = npcCurrent();
-  q("#npcEmptyNote").hidden = Boolean(npc);
-  q("#npcEditorWorkspace").hidden = !npc;
-  q("#deleteNpcBtn").disabled = !npc;
-  if (!npc) {
-    syncNpcPortrait(null);
-    for (const id of ["npcName", "npcBackground", "npcDescription"]) q(`#${id}`).value = "";
-    q("#npcSkills").replaceChildren(); q("#npcIssues").replaceChildren(); q("#npcInventory").replaceChildren();
-    q("#npcHealth").value = "3"; q("#npcBonus").value = "0";
-    return;
-  }
-  q("#npcName").value
+  if (hasGmAccess()) renderN

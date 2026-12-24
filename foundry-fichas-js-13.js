@@ -1,14 +1,34 @@
-    if (nextRole === "GM") nextOwner = "explicit-test-gm";
+.replaceChildren();
+  q("#npcDialogEyebrow").textContent = "";
+  q("#npcDialogTitle").textContent = "Registro de NPC";
+  npcEditing = null;
+}
+async function refreshRoleAccess() {
+  const epoch = ++roleEpoch, previousRole = currentRole, previousOwner = npcOwnerId, previousMode = wantedNpcMode || npcMode;
+  hideNpcEditorForRoleCheck();
+  currentRole = "UNKNOWN"; npcOwnerId = null;
+  setNpcMode(false, false); q("#npcModeBtn").hidden = true;
+  let nextRole = "UNKNOWN", nextOwner = null;
+  try {
+    if (obr) {
+      nextRole = await obr.player.getRole();
+      if (nextRole === "GM") nextOwner = String(obr.player.id || await obr.player.getId() || "");
+      if (nextRole === "GM" && !nextOwner) throw new Error("ID do mestre indisponível");
+    } else if (explicitTestMode()) {
+      nextRole = window.__TWDU_TEST_ROLE__;
+      if (nextRole === "GM") nextOwner = "explicit-test-gm";
+      if (window.__TWDU_TEST_ROLE_WAIT__) await window.__TWDU_TEST_ROLE_WAIT__;
     }
   } catch (err) { console.warn("Perfil Owlbear não confirmado; NPCs bloqueados", err); nextRole = "UNKNOWN"; nextOwner = null; }
   if (epoch !== roleEpoch) return;
   currentRole = ["GM", "PLAYER"].includes(nextRole) ? nextRole : "UNKNOWN"; npcOwnerId = nextOwner;
   if (!hasGmAccess()) {
-    clearNpcMemory(); wantedNpcMode = false; setNpcMode(false, false); syncNpcPortrait(null);
+    clearNpcMemory(); clearNpcEditorForNonGm(); wantedNpcMode = false; setNpcMode(false, false); syncNpcPortrait(null);
     q("#npcName").value = ""; q("#npcBackground").value = ""; q("#npcDescription").value = "";
     q("#npcSelect").replaceChildren(); q("#npcSkills").replaceChildren(); q("#npcIssues").replaceChildren(); q("#npcInventory").replaceChildren();
     return;
   }
+  restoreNpcEditorAfterGmCheck();
   q("#npcModeBtn").hidden = false;
   const sameGmSession = previousRole === "GM" && previousOwner === npcOwnerId;
   if (!sameGmSession) await loadNpcBook();
@@ -28,16 +48,4 @@ const NPC_SKILLS = [
   ["scout", "Patrulhar"], ["survival", "Sobrevivência"], ["tech", "Tecnologia"],
   ["leadership", "Liderança"], ["manipulation", "Manipulação"], ["medicine", "Medicina"],
 ];
-const NPC_ITEM_TYPES = { weapon: "Arma", armor: "Armadura", gear: "Equipamento", vehicle: "Veículo" };
-let npcBook = { version: 1, selectedId: null, npcs: [] };
-let npcSaveTimer = null, npcEditing = null, npcMode = false;
-let currentRole = "UNKNOWN", roleEpoch = 0, npcOwnerId = null;
-const explicitTestMode = () => window.__TWDU_TEST_MODE__ === true && ["GM", "PLAYER"].includes(window.__TWDU_TEST_ROLE__);
-function hasGmAccess() { return currentRole === "GM" && Boolean(obr || explicitTestMode()); }
-const npcCurrent = () => hasGmAccess() ? npcBook.npcs.find(n => n.id === npcBook.selectedId) || null : null;
-function npcStorageKey() { return `${NPC_STORAGE_PREFIX}${encodeURIComponent(npcOwnerId || "test-gm")}`; }
-function clearNpcMemory() { clearTimeout(npcSaveTimer); npcBook = { version: 1, selectedId: null, npcs: [] }; npcEditing = null; }
-const npcCleanText = (v, max = 2000) => String(v ?? "").slice(0, max);
-const npcId = () => `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 9)}`;
-function defaultNpc() {
-  re
+const NPC_ITEM_TYPES = { weapon: "Arma", armor: "Armadura", gear: "Equipam
