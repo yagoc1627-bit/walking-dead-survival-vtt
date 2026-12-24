@@ -1,0 +1,51 @@
+
+<header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">✳</span><div><small>THE WALKING DEAD UNIVERSE</small><h1>Registro de sobrevivente</h1></div></div><div class="tools"><button id="survivorModeBtn" class="button mode-button active" type="button" aria-pressed="true">Sobrevivente</button><button id="npcModeBtn" class="button mode-button" type="button" aria-pressed="false">NPCs</button><span id="saveState" class="save-state" role="status">Carregando ficha…</span><button id="exportBtn" class="button ghost" type="button">Exportar JSON</button><button id="importBtn" class="button ghost" type="button">Importar</button><input id="fileInput" type="file" accept="application/json,.json" hidden><button id="newBtn" class="button danger-outline" type="button">Nova ficha</button></div></header>
+<main>
+  <div id="embedNotice" class="notice" hidden></div>
+  <section id="npcWorkspace" hidden aria-label="Fichas de NPC">
+    <section class="panel npc-manager"><div class="section-head"><div><div class="eyebrow">REGISTRO DE NPCs</div><h2>Personagens não jogadores</h2><p class="muted small">Fichas de NPC separadas da ficha de sobrevivente, salvas no navegador e nos metadados do Owlbear.</p></div><div class="npc-tools"><button id="newNpcBtn" class="button primary" type="button">＋ Novo NPC</button><button id="deleteNpcBtn" class="button danger-outline" type="button" disabled>Excluir NPC</button><button id="exportNpcsBtn" class="button ghost" type="button">Exportar NPCs</button><button id="importNpcsBtn" class="button ghost" type="button">Importar NPCs</button><input id="npcFileInput" type="file" accept="application/json,.json" hidden></div></div>
+      <label class="npc-select-label">NPC selecionado<select id="npcSelect" aria-label="Selecionar NPC"></select></label>
+      <p id="npcEmptyNote" class="empty-note" hidden>Nenhuma ficha de NPC ainda. Crie uma para começar.</p>
+    </section>
+    <div id="npcEditorWorkspace" class="npc-editor-workspace" hidden>
+      <section class="panel npc-identity"><div class="section-head"><div><div class="eyebrow">IDENTIDADE & CONDIÇÃO</div><h2>Ficha de NPC</h2></div></div>
+        <div class="npc-identity-fields"><label>Nome<input id="npcName" maxlength="80" placeholder="Nome do NPC"></label><label>Antecedente / background<input id="npcBackground" maxlength="120" placeholder="Ex.: policial, médica, líder de comunidade"></label><label>Saúde<select id="npcHealth"><option value="3">Ileso — 3</option><option value="2">Machucado — 2</option><option value="1">Ferido — 1</option><option value="0">Quebrado — 0</option></select></label><label class="wide">Descrição<textarea id="npcDescription" rows="3" maxlength="2000" placeholder="Aparência, história e detalhes..."></textarea></label></div>
+      </section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow">PERÍCIAS DE NPC</div><h2>Competências</h2><p class="muted small">Escolha Base, Treinado, Perito ou Mestre; toque na perícia para rolar.</p></div></div><div id="npcSkills" class="npc-skills-grid"></div><div class="npc-situational"><label>Bônus de situação <input id="npcBonus" type="number" min="-12" max="12" value="0"></label><span class="hint">Dados extras/penalidade aplicados à próxima rolagem.</span></div></section>
+      <section class="panel npc-roll-panel"><div class="eyebrow">ROLAGEM NPC · YEAR ZERO</div><h2>Último teste</h2><div id="npcRollResult" class="roll-result empty">Toque em uma perícia para rolar.</div><div id="npcRollDice" class="dice-row"></div><p class="hint">NPCs usam somente dados d6 de perícia (Base 4, Treinado 5, Perito 8, Mestre 10); sem dados de estresse ou forçar rolagem.</p></section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow">QUESTÕES / ISSUES</div><h2>Questões</h2><p class="muted small">Anote questões públicas ou secretas, como na ficha original de NPC.</p></div><button class="button small-button" type="button" data-npc-add="issue">＋ Adicionar questão</button></div><div id="npcIssues" class="entry-list"></div></section>
+      <section class="panel"><div class="section-head"><div><div class="eyebrow">EQUIPAMENTO</div><h2>Inventário do NPC</h2><p class="muted small">Armas, armaduras, equipamentos e veículos, com seus campos editáveis.</p></div><div class="npc-tools"><button class="button small-button" type="button" data-npc-add="weapon">＋ Arma</button><button class="button small-button" type="button" data-npc-add="armor">＋ Armadura</button><button class="button small-button" type="button" data-npc-add="gear">＋ Equipamento</button><button class="button small-button" type="button" data-npc-add="vehicle">＋ Veículo</button></div></div><div id="npcInventory" class="entry-list"></div></section>
+    </div>
+  </section>
+  <div id="survivorWorkspace">
+  <section class="identity panel">
+    <div class="identity-title"><div class="eyebrow">FICHA DE PERSONAGEM · TWDU</div><h2>Quem ainda está de pé?</h2><p>Uma ficha de campo com os dados do sobrevivente, equipamentos, talentos e ferimentos.</p></div>
+    <div class="identity-fields">
+      <label class="wide">Nome do personagem<input name="name" placeholder="Nome do sobrevivente" maxlength="80"></label>
+      <label>Arquétipo<input name="archetype" placeholder="Ex.: Médica, fora da lei" maxlength="80"></label>
+      <label>Âncora pessoal<input name="pcAnchor" placeholder="Quem ou o que te mantém humano?" maxlength="160"></label>
+      <label>Âncora de NPC<input name="npcAnchor" placeholder="Uma pessoa importante" maxlength="160"></label>
+      <label>Motivação / Drive<div class="inline-field"><input name="drive" placeholder="O que você precisa fazer?" maxlength="180"><label class="toggle"><input type="checkbox" name="driveUsed"><span>Usada</span></label></div></label>
+      <label class="wide">Descrição<textarea name="description" rows="2" maxlength="2000" placeholder="Aparência, passado, detalhes..."></textarea></label>
+    </div>
+  </section>
+  <section class="panel ability-panel">
+    <div class="section-head"><div><div class="eyebrow">ATRIBUTOS & PERÍCIAS</div><h2>O que você consegue fazer?</h2></div><span class="hint">Toque no nome para rolar · 4 atributos · 12 perícias</span></div>
+    <div id="abilities" class="ability-grid"></div>
+  </section>
+  <nav class="sheet-tabs" aria-label="Seções da ficha" role="tablist">
+    <button class="tab-button active" data-tab="main" role="tab" aria-selected="true">Geral</button>
+    <button class="tab-button" data-tab="inventory" role="tab" aria-selected="false">Inventário <span id="inventoryCount" class="tab-count">0</span></button>
+    <button class="tab-button" data-tab="talents" role="tab" aria-selected="false">Talentos <span id="talentCount" class="tab-count">0</span></button>
+    <button class="tab-button" data-tab="bioNotes" role="tab" aria-selected="false">Biografia & notas</button>
+  </nav>
+  <section class="tab-pane active" data-pane="main" role="tabpanel">
+    <div class="columns">
+      <div class="main-col">
+        <section class="panel stats-panel"><div class="section-head"><div><div class="eyebrow">CONDIÇÃO</div><h2>Estado do sobrevivente</h2></div></div>
+          <div class="resource-grid">
+            <label class="resource health"><span>Saúde</span><select name="health.value" aria-label="Saúde"><option value="3">Ileso — 3</option><option value="2">Machucado — 2</option><option value="1">Ferido — 1</option><option value="0">Quebrado — 0</option></select></label>
+            <label class="resource"><span>Estresse</span><div class="stepper"><button type="button" data-step="stress.value" data-delta="-1" aria-label="Diminuir estresse">−</button><input name="stress.value" type="number" min="0" max="10" value="0" aria-label="Estresse"><button type="button" data-step="stress.value" data-delta="1" aria-label="Aumentar estresse">+</button></div><small>Quantidade de dados de estresse</small></label>
+            <label class="resource"><span>Experiência</span><input name="experience.value" type="number" min="0" max="999" value="0"></label>
+          </div>
+        </section>
