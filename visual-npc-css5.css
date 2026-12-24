@@ -1,0 +1,32 @@
+
+#npcWorkspace .npc-sheet-tabs a{flex:1;padding:9px 13px;color:#34312a;text-decoration:none;text-transform:uppercase;text-align:center;font:20px/1.15 Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.06em;border-right:1px solid #807b6d}
+#npcWorkspace .npc-sheet-tabs a:last-child{border:0}
+#npcWorkspace .npc-sheet-tabs a:hover{background:#c4c0b1;color:#6e252b}
+#npcWorkspace .npc-inventory-panel{border-top:0;border-radius:0 0 1px 1px;margin-bottom:12px}
+#npcWorkspace .npc-inventory-panel .entry{border-radius:1px;background:#282722;border-color:#666257}
+#npcWorkspace .npc-roll-panel{margin:0 0 12px}
+#npcWorkspace .npc-roll-panel h2{margin:5px 0 11px}
+#npcWorkspace .npc-secret-badge{border-radius:1px;border-color:#9a6b45;color:#e1c896}
+#npcWorkspace .npc-entry.injury-entry{border-left:3px solid #883c3b}
+#npcWorkspace .npc-entry .entry-icon{border-radius:1px;background:#353128;border-color:#80705b;color:#d1bd91}
+#npcWorkspace .roll-result{border:1px solid #5d594f;border-radius:1px;background:#201f1b;color:#c9c4b7}
+#npcWorkspace .roll-result.live{border-left:3px solid #9b3f3b}
+#npcWorkspace .die{border-radius:2px}
+#npcWorkspace .npc-manager .empty-note{border-color:#777264}
+#npcWorkspace .npc-tools .button{font-size:11px}
+#npcWorkspace .npc-manager .section-head>div p{max-width:640px}
+#npcWorkspace [id$="Panel"]{scroll-margin-top:12px}
+@media(max-width:900px){#npcWorkspace .npc-sheet-topgrid{grid-template-columns:1fr}#npcWorkspace .npc-identity{border-right:1px solid var(--npc-line);border-radius:1px 1px 0 0}#npcWorkspace .npc-issues-panel{border-radius:0 0 1px 1px}#npcWorkspace .npc-skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(70px,auto));grid-auto-flow:column}#npcWorkspace .npc-skill-card:nth-child(3n){border-bottom:1px solid #716e63}#npcWorkspace .npc-skill-card:nth-child(4n){border-bottom:0}#npcWorkspace .npc-skill-card:nth-child(n+9){border-right:0}#npcWorkspace .npc-skill-card:nth-child(n+10){border-right:0}}
+@media(max-width:620px){#npcWorkspace .npc-manager .section-head{align-items:flex-start}#npcWorkspace .npc-select-label{grid-template-columns:1fr}#npcWorkspace .npc-identity{grid-template-columns:1fr}#npcWorkspace .npc-nameplate{border-right:0;border-bottom:1px solid #777264}#npcWorkspace .npc-identity-fields{grid-template-columns:minmax(0,1fr) 115px;padding:10px}#npcWorkspace .npc-skills-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(70px,auto));grid-auto-flow:column}#npcWorkspace .npc-skill-card:nth-child(4n){border-bottom:1px solid #716e63}#npcWorkspace .npc-skill-card:nth-child(6n){border-bottom:0}#npcWorkspace .npc-skill-card:nth-child(n+7){border-right:0}#npcWorkspace .npc-skill-card:nth-child(n+10){border-right:0}#npcWorkspace .npc-sheet-tabs a{font-size:17px;padding:8px 6px}#npcWorkspace .npc-manager .section-head{flex-direction:column}}
+@media(max-width:400px){#npcWorkspace .npc-skills-grid{grid-template-columns:1fr;grid-template-rows:auto;grid-auto-flow:row}#npcWorkspace .npc-skill-card{border-right:0!important;border-bottom:1px solid #716e63!important}#npcWorkspace .npc-skill-card:last-child{border-bottom:0!important}#npcWorkspace .npc-identity-fields{grid-template-columns:1fr}#npcWorkspace .npc-identity-fields>.wide{grid-column:1}#npcWorkspace .npc-identity-fields .npc-health{grid-column:1;grid-row:auto}}
+
+#npcWorkspace .npc-nameplate{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:12px}
+#npcWorkspace .npc-portrait{position:relative;display:grid;place-items:center;aspect-ratio:1/1;width:100%;max-width:82px;overflow:hidden;border:1px solid #978a74;background:radial-gradient(ellipse at 50% 42%,#61584a 0 20%,transparent 21%),radial-gradient(ellipse at 50% 82%,#494338 0 39%,transparent 40%),repeating-linear-gradient(135deg,#302e29 0 7px,#39352f 7px 14px);box-shadow:inset 0 0 0 3px #171613,0 2px 6px #0008}
+#npcWorkspace .npc-portrait:before,#npcWorkspace .npc-portrait:after{content:"";position:absolute;top:23%;width:3px;height:3px;border-radius:50%;background:#c4bca9;box-shadow:0 0 7px #dbcbb1}
+#npcWorkspace .npc-portrait:before{left:38%}#npcWorkspace .npc-portrait:after{right:38%}
+#npcWorkspace .npc-portrait span{align-self:end;z-index:1;padding:3px 7px;margin-bottom:4px;background:#191815cc;color:#c8c0ad;font:700 8px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.14em}
+#npcWorkspace .npc-name-fields{min-width:0;display:grid;gap:10px}
+#npcWorkspace .npc-health:has(option[value="2"]:checked) select{background:linear-gradient(90deg,#80503a 0 67%,#33251f 67%)}
+#npcWorkspace .npc-health:has(option[value="1"]:checked) select{background:linear-gradient(90deg,#8b4437 0 34%,#33251f 34%)}
+#npcWorkspace .npc-health:has(option[value="0"]:checked) select{background:linear-gradient(90deg,#672f2e 0 8%,#29211e 8%)}
+#npcWorkspace .npc-health:has(option[value="3"]:checked) select{background:linear-gradient(90deg,#756847 0 100%,#33251f 100%)}
