@@ -1,0 +1,19 @@
+2px}
+#npcWorkspace .npc-portrait{position:relative;display:grid;place-items:center;aspect-ratio:1/1;width:100%;max-width:82px;overflow:hidden;border:1px solid #978a74;background:radial-gradient(ellipse at 50% 42%,#61584a 0 20%,transparent 21%),radial-gradient(ellipse at 50% 82%,#494338 0 39%,transparent 40%),repeating-linear-gradient(135deg,#302e29 0 7px,#39352f 7px 14px);box-shadow:inset 0 0 0 3px #171613,0 2px 6px #0008}
+#npcWorkspace .npc-portrait:before,#npcWorkspace .npc-portrait:after{content:"";position:absolute;top:23%;width:3px;height:3px;border-radius:50%;background:#c4bca9;box-shadow:0 0 7px #dbcbb1}
+#npcWorkspace .npc-portrait:before{left:38%}#npcWorkspace .npc-portrait:after{right:38%}
+#npcWorkspace .npc-portrait span{align-self:end;z-index:1;padding:3px 7px;margin-bottom:4px;background:#191815cc;color:#c8c0ad;font:700 8px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.14em}
+#npcWorkspace .npc-name-fields{min-width:0;display:grid;gap:10px}
+#npcWorkspace .npc-health:has(option[value="2"]:checked) select{background:linear-gradient(90deg,#80503a 0 67%,#33251f 67%)}
+#npcWorkspace .npc-health:has(option[value="1"]:checked) select{background:linear-gradient(90deg,#8b4437 0 34%,#33251f 34%)}
+#npcWorkspace .npc-health:has(option[value="0"]:checked) select{background:linear-gradient(90deg,#672f2e 0 8%,#29211e 8%)}
+#npcWorkspace .npc-health:has(option[value="3"]:checked) select{background:linear-gradient(90deg,#756847 0 100%,#33251f 100%)}
+@media(max-width:620px){#npcWorkspace .npc-nameplate{grid-template-columns:62px minmax(0,1fr);border-bottom:1px solid #777264}#npcWorkspace .npc-portrait{max-width:62px}}
+@media(max-width:400px){#npcWorkspace .npc-nameplate{grid-template-columns:62px minmax(0,1fr)}}
+
+
+/* Survivor sheet — TWDU Foundry-inspired field dossier */
+#survivorWorkspace{--sheet-paper:#bbb6a5;--sheet-paper-hi:#d0cbbb;--sheet-ink:#302d28;--sheet-muted:#625e54;--sheet-rule:#777165;--sheet-red:#762a30;--sheet-dark:#24221e;color:var(--sheet-ink);font-family:Georgia,"Times New Roman",serif;min-width:0}
+#survivorWorkspace .panel{position:relative;overflow:hidden;border:1px solid var(--sheet-rule);border-radius:2px;padding:14px 16px;background:radial-gradient(ellipse at 15% 10%,#ffffff20,transparent 45%),repeating-linear-gradient(0deg,#5c53450b 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--sheet-paper-hi),var(--sheet-paper));color:var(--sheet-ink);box-shadow:inset 0 0 0 3px #27241d12,0 3px 11px #0005}
+#survivorWorkspace .panel:before{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid #554b3b30}
+#survivorWorkspa
