@@ -1,0 +1,27 @@
+e campo com os dados do sobrevivente, equipamentos, talentos e ferimentos.</p></div></div>
+    <div class="identity-fields">
+      <label class="wide">Nome do personagem<input name="name" placeholder="Nome do sobrevivente" maxlength="80"></label>
+      <label>Arquétipo<input name="archetype" placeholder="Ex.: Médica, fora da lei" maxlength="80"></label>
+      <label>Âncora pessoal<input name="pcAnchor" placeholder="Quem ou o que te mantém humano?" maxlength="160"></label>
+      <label>Âncora de NPC<input name="npcAnchor" placeholder="Uma pessoa importante" maxlength="160"></label>
+      <label>Motivação / Drive<div class="inline-field"><input name="drive" placeholder="O que você precisa fazer?" maxlength="180"><label class="toggle"><input type="checkbox" name="driveUsed"><span>Usada</span></label></div></label>
+      <label class="wide">Descrição<textarea name="description" rows="2" maxlength="2000" placeholder="Aparência, passado, detalhes..."></textarea></label>
+    </div>
+  </section>
+  <section class="panel ability-panel">
+    <div class="section-head"><div><div class="eyebrow">ATRIBUTOS & PERÍCIAS</div><h2>O que você consegue fazer?</h2></div><span class="hint">Toque no nome para rolar · 4 atributos · 12 perícias</span></div>
+    <div id="abilities" class="ability-grid"></div>
+  </section>
+  <nav class="sheet-tabs" aria-label="Seções da ficha" role="tablist">
+    <button class="tab-button active" data-tab="main" role="tab" aria-selected="true">Geral</button>
+    <button class="tab-button" data-tab="inventory" role="tab" aria-selected="false">Inventário <span id="inventoryCount" class="tab-count">0</span></button>
+    <button class="tab-button" data-tab="talents" role="tab" aria-selected="false">Talentos <span id="talentCount" class="tab-count">0</span></button>
+    <button class="tab-button" data-tab="bioNotes" role="tab" aria-selected="false">Biografia & notas</button>
+  </nav>
+  <section class="tab-pane active" data-pane="main" role="tabpanel">
+    <div class="columns">
+      <div class="main-col">
+        <section class="panel stats-panel"><div class="section-head"><div><div class="eyebrow">CONDIÇÃO</div><h2>Estado do sobrevivente</h2></div></div>
+          <div class="resource-grid">
+            <label class="resource health"><span>Saúde</span><select name="health.value" aria-label="Saúde"><option value="3">Ileso — 3</option><option value="2">Machucado — 2</option><option value="1">Ferido — 1</option><option value="0">Quebrado — 0</option></select></label>
+            <label class="resource"><span>Estresse</span><div class="stepper"><button type
