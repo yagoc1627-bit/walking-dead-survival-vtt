@@ -1,0 +1,30 @@
+orWorkspace .resource{color:#403b32;font:800 10px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+#survivorWorkspace .resource small{color:#696457;text-transform:none;letter-spacing:0}
+#survivorWorkspace .resource input,#survivorWorkspace .resource select{height:36px}
+#survivorWorkspace .health select{border-color:#8d4c43;background:#d8ccbb}
+#survivorWorkspace .stepper{gap:4px}
+#survivorWorkspace .stepper button{width:34px;border:1px solid #6c6559;border-radius:1px;background:#38342d;color:#eee6d2}
+#survivorWorkspace .entry{position:relative;z-index:1;border:1px solid #898272;border-radius:1px;background:#d0cbbb;color:#302d28;box-shadow:inset 0 0 0 2px #fff2}
+#survivorWorkspace .entry h3{color:#302d28}
+#survivorWorkspace .entry p,#survivorWorkspace .entry-meta{color:#595448}
+#survivorWorkspace .entry-icon{border-radius:1px;background:#3a352d;color:#d0b781;border-color:#81735c}
+#survivorWorkspace .icon-button{border-radius:1px;background:#3a352d;color:#eee5d3}
+#survivorWorkspace .empty-note{border-color:#8b8271;color:#5b5549;border-radius:1px}
+#survivorWorkspace .button{border-radius:2px}
+#survivorWorkspace .primary{background:#762a30;border-color:#762a30;color:#f4ead8}
+#survivorWorkspace .ghost{background:#39352e;border-color:#777064;color:#eee7d8}
+#survivorWorkspace .danger-outline{background:#432a28;border-color:#934e45;color:#f0b6a8}
+#survivorWorkspace .roll-result{border:1px solid #827b6d;border-radius:1px;background:#d1cbbb;color:#302d28}
+#survivorWorkspace .roll-result.live{border-left:3px solid #762a30}
+#survivorWorkspace .die{border-radius:2px}
+#survivorWorkspace .quickref{background:linear-gradient(145deg,#39362f,#282621);color:#ddd7c7;border-color:#777264}
+#survivorWorkspace .quickref h3{color:#e0dacb;font:700 15px Georgia,serif}
+#survivorWorkspace .quickref p{color:#c7c0af}
+#survivorWorkspace footer{color:#aaa493}
+#npcWorkspace .npc-portrait{display:flex;flex-direction:column;align-items:center;justify-content:center}
+#npcWorkspace .portrait-frame img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+#npcWorkspace .portrait-empty{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 3px 22px;text-align:center;font:700 8px/1.2 Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.12em;color:#d4cbb4;text-shadow:0 1px 3px #000}
+#npcWorkspace .portrait-empty:before,#npcWorkspace .portrait-empty:after{content:"";position:absolute;top:25%;width:3px;height:3px;border-radius:50%;background:#d3c8ad;box-shadow:0 0 8px #e7d6b1}
+#npcWorkspace .portrait-empty:before{left:38%}#npcWorkspace .portrait-empty:after{right:38%}
+#npcWorkspace .portrait-picker,#npcWorkspace .portrait-remove{position:absolute;z-index:2;bottom:3px;max-width:calc(100% - 6px);border:1px solid #aaa18d;border-radius:1px;padding:3px 4px;background:#191815eF;color:#eee7d5;text-align:center;font:700 7px/1.1 system-ui,sans-serif;cursor:pointer}
+#npcWorkspace .portrait-picker{left:3px;right:
