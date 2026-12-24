@@ -1,0 +1,24 @@
+w:0 0 7px #dbcbb1}
+#npcWorkspace .npc-portrait:before{left:38%}#npcWorkspace .npc-portrait:after{right:38%}
+#npcWorkspace .npc-portrait span{align-self:end;z-index:1;padding:3px 7px;margin-bottom:4px;background:#191815cc;color:#c8c0ad;font:700 8px/1 Impact,"Arial Narrow",sans-serif;letter-spacing:.14em}
+#npcWorkspace .npc-name-fields{min-width:0;display:grid;gap:10px}
+#npcWorkspace .npc-health:has(option[value="2"]:checked) select{background:linear-gradient(90deg,#80503a 0 67%,#33251f 67%)}
+#npcWorkspace .npc-health:has(option[value="1"]:checked) select{background:linear-gradient(90deg,#8b4437 0 34%,#33251f 34%)}
+#npcWorkspace .npc-health:has(option[value="0"]:checked) select{background:linear-gradient(90deg,#672f2e 0 8%,#29211e 8%)}
+#npcWorkspace .npc-health:has(option[value="3"]:checked) select{background:linear-gradient(90deg,#756847 0 100%,#33251f 100%)}
+@media(max-width:620px){#npcWorkspace .npc-nameplate{grid-template-columns:62px minmax(0,1fr);border-bottom:1px solid #777264}#npcWorkspace .npc-portrait{max-width:62px}}
+@media(max-width:400px){#npcWorkspace .npc-nameplate{grid-template-columns:62px minmax(0,1fr)}}
+
+
+/* Survivor sheet — TWDU Foundry-inspired field dossier */
+#survivorWorkspace{--sheet-paper:#bbb6a5;--sheet-paper-hi:#d0cbbb;--sheet-ink:#302d28;--sheet-muted:#625e54;--sheet-rule:#777165;--sheet-red:#762a30;--sheet-dark:#24221e;color:var(--sheet-ink);font-family:Georgia,"Times New Roman",serif;min-width:0}
+#survivorWorkspace .panel{position:relative;overflow:hidden;border:1px solid var(--sheet-rule);border-radius:2px;padding:14px 16px;background:radial-gradient(ellipse at 15% 10%,#ffffff20,transparent 45%),repeating-linear-gradient(0deg,#5c53450b 0 1px,transparent 1px 4px),linear-gradient(145deg,var(--sheet-paper-hi),var(--sheet-paper));color:var(--sheet-ink);box-shadow:inset 0 0 0 3px #27241d12,0 3px 11px #0005}
+#survivorWorkspace .panel:before{content:"";position:absolute;inset:4px;pointer-events:none;border:1px solid #554b3b30}
+#survivorWorkspace h2,#survivorWorkspace h3{color:var(--sheet-ink)}
+#survivorWorkspace .eyebrow{color:var(--sheet-red);font-family:Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.14em;text-shadow:0 1px #fff5}
+#survivorWorkspace .muted,#survivorWorkspace .hint,#survivorWorkspace .identity-title p{color:var(--sheet-muted)}
+#survivorWorkspace .identity{grid-template-columns:minmax(260px,.85fr) minmax(0,2fr);gap:14px;margin-bottom:12px;border:2px solid var(--sheet-red);border-radius:1px;padding:12px;background:linear-gradient(135deg,#34312b,#24221f);box-shadow:inset 0 0 0 3px #161512,0 5px 14px #0007;color:#e1ddce}
+#survivorWorkspace .identity:before{inset:5px;border:1px solid #aaa18d55}
+#survivorWorkspace .identity-title{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+#survivorWorkspace .identity-title h2{font:700 22px/1.08 Georgia,"Times New Roman",serif;color:#e2ddcd;margin:7px 0}
+#survivorWorkspace .identity-title p{font-size:11px;color:#c1b
