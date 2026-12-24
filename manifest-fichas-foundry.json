@@ -1,16 +1,1 @@
-{
-  "name": "TWDU - Fichas de Sobrevivente e NPCs (Foundry)",
-  "version": "3.1.0",
-  "manifest_version": 1,
-  "author": "Projeto comunitario TWDU Owlbear",
-  "description": "Ficha de sobrevivente com retrato, fichas de NPC e acesso para o mestre no The Walking Dead Universe RPG.",
-  "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg",
-  "homepage_url": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/",
-  "action": {
-    "title": "Fichas TWDU — Foundry",
-    "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg",
-    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/foundry-fichas-index.html",
-    "width": 720,
-    "height": 760
-  }
-}
+{"name":"TWDU - Fichas e NPCs","version":"3.1.1","manifest_version":1,"author":"Projeto comunitario TWDU Owlbear","description":"Ficha de sobrevivente com retrato, fichas de NPC e acesso para o mestre no The Walking Dead Universe RPG.","icon":"https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg","homepage_url":"https://yagoc1627-bit.github.io/walking-dead-survival-vtt/","action":{"title":"Fichas TWDU — Foundry","icon":"https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg","popover":"https://yagoc1627-bit.github.io/walking-dead-survival-vtt/foundry-fichas-index.html","width":720,"height":760}}
