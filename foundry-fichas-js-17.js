@@ -1,4 +1,16 @@
-"armor") meta = `Proteção ${item.protection} · Penalidade de agilidade ${item.agility}`;
+em, "inventory"));
+}
+function npcEntryCard(item, group) {
+  const article = makeNode("article", `entry npc-entry ${item.type === "issue" ? "injury-entry" : "inventory-entry"}`);
+  article.dataset.npcEntryId = item.id; article.dataset.npcEntryGroup = group;
+  article.append(makeNode("div", "entry-icon", item.type === "issue" ? "✦" : (item.type === "weapon" ? "⚔" : item.type === "armor" ? "▣" : item.type === "vehicle" ? "▰" : "◇")));
+  const main = makeNode("div", "entry-main");
+  const title = makeNode("h3", "", item.name || "Sem nome");
+  if (item.type === "issue" && item.secret) title.append(makeNode("span", "npc-secret-badge", " Secreta"));
+  main.append(title, makeNode("p", "", item.description || "Sem descrição"));
+  let meta = "";
+  if (item.type === "weapon") meta = `Bônus ${item.bonus >= 0 ? "+" : ""}${item.bonus} · Dano ${item.damage} · Peso ${item.weight} · ${NPC_SKILLS.find(([k]) => k === item.skill)?.[1] || item.skill}`;
+  if (item.type === "armor") meta = `Proteção ${item.protection} · Penalidade de agilidade ${item.agility}`;
   if (item.type === "gear") meta = `Peso ${item.weight} · Bônus ${item.bonus >= 0 ? "+" : ""}${item.bonus}`;
   if (item.type === "vehicle") meta = `Casco ${item.hull} · Armadura ${item.armor} · Manobrabilidade ${item.maneuverability} · Dano ${item.damage}`;
   if (item.type === "issue" && item.secret) meta = "Marcada como questão secreta";
@@ -16,20 +28,4 @@ function setNpcMode(active, recordPreference = true) {
   q("#survivorWorkspace").hidden = npcMode;
   q("#npcWorkspace").hidden = !npcMode;
   q("#survivorModeBtn").classList.toggle("active", !npcMode);
-  q("#npcModeBtn").classList.toggle("active", npcMode);
-  q("#survivorModeBtn").setAttribute("aria-pressed", String(!npcMode));
-  q("#npcModeBtn").setAttribute("aria-pressed", String(npcMode));
-  q(".brand h1").textContent = npcMode ? "Registro de NPCs" : "Registro de sobrevivente";
-  q("#npcModeBtn").hidden = !hasGmAccess();
-  q("#exportBtn").hidden = npcMode; q("#importBtn").hidden = npcMode; q("#newBtn").hidden = npcMode;
-  if (npcMode && hasGmAccess()) renderNpcBook();
-}
-function createNpc() {
-  if (!hasGmAccess()) return;
-  if (npcBook.npcs.length >= 100) { alert("A coleção chegou ao limite de 100 NPCs."); return; }
-  const npc = defaultNpc(); npcBook.npcs.push(npc); npcBook.selectedId = npc.id; renderNpcBook(); q("#npcName").focus(); q("#npcName").select(); scheduleNpcSave();
-}
-function saveNpcField(field, value) {
-  if (!hasGmAccess()) return;
-  const npc = npcCurrent(); if (!npc) return;
-  if (field === "name") { npc.name = npcCleanText(value, 80); const option = [...
+  q("#npcModeBtn").class

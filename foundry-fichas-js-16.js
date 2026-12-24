@@ -1,4 +1,25 @@
- = npc.name; q("#npcBackground").value = npc.background;
+pcBook();
+}
+function renderNpcBook() {
+  if (!hasGmAccess()) { clearNpcMemory(); return; }
+  const select = q("#npcSelect"), selectValue = npcBook.selectedId;
+  select.replaceChildren();
+  for (const npc of npcBook.npcs) {
+    const option = document.createElement("option"); option.value = npc.id; option.textContent = npc.name || "NPC sem nome"; select.append(option);
+  }
+  if (selectValue && npcBook.npcs.some(n => n.id === selectValue)) select.value = selectValue;
+  const npc = npcCurrent();
+  q("#npcEmptyNote").hidden = Boolean(npc);
+  q("#npcEditorWorkspace").hidden = !npc;
+  q("#deleteNpcBtn").disabled = !npc;
+  if (!npc) {
+    syncNpcPortrait(null);
+    for (const id of ["npcName", "npcBackground", "npcDescription"]) q(`#${id}`).value = "";
+    q("#npcSkills").replaceChildren(); q("#npcIssues").replaceChildren(); q("#npcInventory").replaceChildren();
+    q("#npcHealth").value = "3"; q("#npcBonus").value = "0";
+    return;
+  }
+  q("#npcName").value = npc.name; q("#npcBackground").value = npc.background;
   q("#npcDescription").value = npc.description; q("#npcHealth").value = String(npc.health); syncNpcPortrait(npc);
   if (!document.activeElement?.matches("#npcBonus")) q("#npcBonus").value = "0";
   renderNpcSkills(npc); renderNpcEntries(npc);
@@ -22,16 +43,4 @@ function renderNpcEntries(npc) {
   for (const item of npc.issues) issues.append(npcEntryCard(item, "issue"));
   const inventory = q("#npcInventory"); inventory.replaceChildren();
   if (!npc.inventory.length) inventory.append(makeNode("p", "empty-note", "Inventário vazio."));
-  for (const item of npc.inventory) inventory.append(npcEntryCard(item, "inventory"));
-}
-function npcEntryCard(item, group) {
-  const article = makeNode("article", `entry npc-entry ${item.type === "issue" ? "injury-entry" : "inventory-entry"}`);
-  article.dataset.npcEntryId = item.id; article.dataset.npcEntryGroup = group;
-  article.append(makeNode("div", "entry-icon", item.type === "issue" ? "✦" : (item.type === "weapon" ? "⚔" : item.type === "armor" ? "▣" : item.type === "vehicle" ? "▰" : "◇")));
-  const main = makeNode("div", "entry-main");
-  const title = makeNode("h3", "", item.name || "Sem nome");
-  if (item.type === "issue" && item.secret) title.append(makeNode("span", "npc-secret-badge", " Secreta"));
-  main.append(title, makeNode("p", "", item.description || "Sem descrição"));
-  let meta = "";
-  if (item.type === "weapon") meta = `Bônus ${item.bonus >= 0 ? "+" : ""}${item.bonus} · Dano ${item.damage} · Peso ${item.weight} · ${NPC_SKILLS.find(([k]) => k === item.skill)?.[1] || item.skill}`;
-  if (item.type === 
+  for (const item of npc.inventory) inventory.append(npcEntryCard(it

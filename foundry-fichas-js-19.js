@@ -1,4 +1,12 @@
-fined) field.max = options.max; if (options.maxLength) field.maxLength = options.maxLength; if (options.required) field.required = true; }
+hildren();
+  for (const value of dice) { const die = makeNode("span", `die ${value === 6 ? "success" : ""}`, String(value)); die.title = "Dado de perícia d6"; diceRoot.append(die); }
+}
+function npcDialogField(labelText, name, value, type = "text", options = {}) {
+  const label = makeNode("label", "", labelText); const field = type === "textarea" ? document.createElement("textarea") : document.createElement(type === "select" ? "select" : "input");
+  field.name = name;
+  if (type === "textarea") { field.rows = options.rows || 3; field.maxLength = options.maxLength || 2000; field.value = value ?? ""; }
+  else if (type === "select") { for (const [v, label] of options.choices || []) { const option = document.createElement("option"); option.value = v; option.textContent = label; field.append(option); } field.value = value; }
+  else { field.type = type; field.value = value ?? ""; if (options.min !== undefined) field.min = options.min; if (options.max !== undefined) field.max = options.max; if (options.maxLength) field.maxLength = options.maxLength; if (options.required) field.required = true; }
   label.append(field); return label;
 }
 function openNpcEntryEditor(group, type, id = null, override = null) {
@@ -19,14 +27,4 @@ function openNpcEntryEditor(group, type, id = null, override = null) {
     const label = makeNode("label", "check-field"); const check = document.createElement("input"); check.type = "checkbox"; check.name = "secret"; check.checked = base.secret; label.append(check, document.createTextNode(" Questão secreta")); root.append(label);
   } else {
     const typeFields = {
-      weapon: () => { addNum("Bônus", "bonus", -20, 20); addNum("Dano", "damage", 0, 99); addNum("Peso", "weight", 0, 999); root.append(npcDialogField("Perícia da arma", "skill", base.skill, "select", { choices: NPC_SKILLS })); },
-      armor: () => { addNum("Proteção", "protection", 0, 99); addNum("Penalidade de agilidade", "agility", 0, 99); },
-      gear: () => { addNum("Peso", "weight", 0, 999); addNum("Bônus", "bonus", -20, 20); },
-      vehicle: () => { addNum("Casco", "hull", 0, 99); addNum("Armadura", "armor", 0, 99); addNum("Manobrabilidade", "maneuverability", -20, 20); addNum("Dano", "damage", 0, 99); },
-    };
-    typeFields[base.type]?.();
-    root.querySelector('[name="type"]')?.addEventListener("change", () => {
-      const fields = Object.fromEntries([...root.querySelectorAll("input,select,textarea")].map(el => [el.name, el.type === "checkbox" ? el.checked : el.value]));
-      openNpcEntryEditor(group, fields.type, id, fields);
-    });
   

@@ -1,4 +1,20 @@
-q("#npcSelect").options].find(o => o.value === npc.id); if (option) option.textContent = npc.name || "NPC sem nome"; }
+List.toggle("active", npcMode);
+  q("#survivorModeBtn").setAttribute("aria-pressed", String(!npcMode));
+  q("#npcModeBtn").setAttribute("aria-pressed", String(npcMode));
+  q(".brand h1").textContent = npcMode ? "Registro de NPCs" : "Registro de sobrevivente";
+  q("#npcModeBtn").hidden = !hasGmAccess();
+  q("#exportBtn").hidden = npcMode; q("#importBtn").hidden = npcMode; q("#newBtn").hidden = npcMode;
+  if (npcMode && hasGmAccess()) renderNpcBook();
+}
+function createNpc() {
+  if (!hasGmAccess()) return;
+  if (npcBook.npcs.length >= 100) { alert("A coleção chegou ao limite de 100 NPCs."); return; }
+  const npc = defaultNpc(); npcBook.npcs.push(npc); npcBook.selectedId = npc.id; renderNpcBook(); q("#npcName").focus(); q("#npcName").select(); scheduleNpcSave();
+}
+function saveNpcField(field, value) {
+  if (!hasGmAccess()) return;
+  const npc = npcCurrent(); if (!npc) return;
+  if (field === "name") { npc.name = npcCleanText(value, 80); const option = [...q("#npcSelect").options].find(o => o.value === npc.id); if (option) option.textContent = npc.name || "NPC sem nome"; }
   else if (field === "background") npc.background = npcCleanText(value, 120);
   else if (field === "description") npc.description = npcCleanText(value, 2000);
   else if (field === "health") npc.health = clamp(value, 0, 3);
@@ -21,12 +37,4 @@ function rollNpc(skillKey, item = null) {
   const result = q("#npcRollResult"); result.className = "roll-result live";
   result.replaceChildren(); const strong = makeNode("strong", "", `${hits} ${hits === 1 ? "sucesso" : "sucessos"}`);
   result.append(strong, document.createElement("br"), document.createTextNode(`${title} · ${count}d6 (perícia ${base}${equipmentBonus ? `, arma ${equipmentBonus > 0 ? "+" : ""}${equipmentBonus}` : ""}${situational ? `, situação ${situational > 0 ? "+" : ""}${situational}` : ""})`));
-  const diceRoot = q("#npcRollDice"); diceRoot.replaceChildren();
-  for (const value of dice) { const die = makeNode("span", `die ${value === 6 ? "success" : ""}`, String(value)); die.title = "Dado de perícia d6"; diceRoot.append(die); }
-}
-function npcDialogField(labelText, name, value, type = "text", options = {}) {
-  const label = makeNode("label", "", labelText); const field = type === "textarea" ? document.createElement("textarea") : document.createElement(type === "select" ? "select" : "input");
-  field.name = name;
-  if (type === "textarea") { field.rows = options.rows || 3; field.maxLength = options.maxLength || 2000; field.value = value ?? ""; }
-  else if (type === "select") { for (const [v, label] of options.choices || []) { const option = document.createElement("option"); option.value = v; option.textContent = label; field.append(option); } field.value = value; }
-  else { field.type = type; field.value = value ?? ""; if (options.min !== undefined) field.min = options.min; if (options.max !== unde
+  const diceRoot = q("#npcRollDice"); diceRoot.replaceC
