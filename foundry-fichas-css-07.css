@@ -1,0 +1,26 @@
+space .npc-nameplate{padding:15px 13px;background:linear-gradient(155deg,#4a463c,#34322d);border-right:1px solid #777264;display:flex;flex-direction:column;justify-content:center;gap:11px}
+#npcWorkspace .npc-nameplate .eyebrow{font-size:9px}
+#npcWorkspace .npc-nameplate label,#npcWorkspace .npc-identity-fields>label{display:flex;flex-direction:column;gap:5px;color:#c8c3b5;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+#npcWorkspace #npcName{font:700 19px/1.15 Georgia,serif;min-height:48px;padding:10px;background:#1c1b19;border-color:#847c6e}
+#npcWorkspace .npc-identity-fields{display:grid;grid-template-columns:minmax(0,1fr) 125px;align-content:start;gap:10px;padding:12px}
+#npcWorkspace .npc-identity-fields .wide{grid-column:1/-1}
+#npcWorkspace .npc-identity-fields textarea{min-height:74px;resize:vertical}
+#npcWorkspace .npc-identity-fields .npc-health{grid-column:2;grid-row:1}
+#npcWorkspace .npc-health select{min-height:39px;border-color:#8d4b41;background:linear-gradient(90deg,#6e3831,#33251f);font-weight:800}
+#npcWorkspace .npc-issues-panel{border-radius:0 1px 1px 0;min-height:100%;background:linear-gradient(145deg,#302f2a,#252420)}
+#npcWorkspace .npc-issues-panel .section-head{align-items:center;border-bottom:1px solid #716d61;padding-bottom:8px;margin-bottom:7px}
+#npcWorkspace .npc-issues-panel .section-head h2{margin:3px 0}
+#npcWorkspace .npc-issues-panel .entry-list{max-height:164px;overflow:auto}
+#npcWorkspace .npc-issues-panel .entry{background:transparent;border:0;border-bottom:1px solid #58564e;border-radius:0;padding:8px 3px}
+#npcWorkspace .npc-issues-panel .entry:nth-child(even){background:#ffffff08}
+#npcWorkspace .npc-issues-panel .empty-note{border:0;padding:8px 2px}
+#npcWorkspace .npc-skills-panel{margin-bottom:12px;padding:12px 14px}
+#npcWorkspace .npc-skills-panel .section-head{margin-bottom:8px;align-items:end}
+#npcWorkspace .npc-skills-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(70px,auto));grid-auto-flow:column;gap:0;border:1px solid #817d70;background:#23221e}
+#npcWorkspace .npc-skill-card{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:0;padding:0;border:0;border-right:1px solid #716e63;border-bottom:1px solid #716e63;border-radius:0;background:transparent;min-width:0}
+#npcWorkspace .npc-skill-card:nth-child(3n){border-bottom:0}
+#npcWorkspace .npc-skill-card:nth-child(3n+1){border-top:0}
+#npcWorkspace .npc-skill-card:nth-child(3n+1):before{content:"";height:0;border-top:0}
+#npcWorkspace .npc-skill-card:nth-child(3n+2){border-top:0}
+#npcWorkspace .npc-skill-card:nth-child(n+10){border-right:0}
+#npcWorkspace .npc-skill-c
