@@ -1,0 +1,16 @@
+{
+  "name": "TWDU - Ficha de Sobrevivente",
+  "version": "1.0.1",
+  "manifest_version": 1,
+  "author": "Projeto comunitario TWDU Owlbear",
+  "description": "Ficha de sobrevivente e rolagens para The Walking Dead Universe RPG.",
+  "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg",
+  "homepage_url": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/",
+  "action": {
+    "title": "Ficha TWDU",
+    "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg",
+    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/index.html",
+    "width": 720,
+    "height": 760
+  }
+}
