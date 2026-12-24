@@ -1,0 +1,18 @@
+="button" data-step="stress.value" data-delta="-1" aria-label="Diminuir estresse">−</button><input name="stress.value" type="number" min="0" max="10" value="0" aria-label="Estresse"><button type="button" data-step="stress.value" data-delta="1" aria-label="Aumentar estresse">+</button></div><small>Quantidade de dados de estresse</small></label>
+            <label class="resource"><span>Experiência</span><input name="experience.value" type="number" min="0" max="999" value="0"></label>
+          </div>
+        </section>
+        <section class="panel injuries-panel"><div class="section-head"><div><div class="eyebrow">CONSEQUÊNCIAS</div><h2>Ferimentos críticos</h2></div><button class="button small-button" type="button" data-add="injury">＋ Adicionar ferimento</button></div><div id="injuriesList" class="entry-list"></div></section>
+        <section class="panel roll-panel"><div class="section-head"><div><div class="eyebrow">YEAR ZERO ENGINE</div><h2>Rolagem de dados</h2></div></div>
+          <p class="muted small">Atributo + perícia + dados de equipamento. O estresse atual adiciona dados de estresse.</p>
+          <div class="roll-options"><label>Dados de equipamento extras <input id="gearDice" type="number" min="0" max="12" value="0"></label><label>Bônus de situação <input id="bonusDice" type="number" min="0" max="12" value="0"></label></div>
+        </section>
+      </div>
+      <aside class="side-col">
+        <section class="panel roller-panel"><div class="eyebrow">RESULTADO</div><h2>Última rolagem</h2><div id="rollResult" class="roll-result empty">Escolha um atributo ou perícia para testar.</div><div id="rollDice" class="dice-row"></div><div class="roll-actions"><button id="pushBtn" class="button primary" disabled>Forçar rolagem</button><span id="pushHint" class="hint">Dados de atributo/equipamento podem ser rolados novamente.</span></div><div id="rollHistory" class="history"></div></section>
+        <section class="panel quickref"><div class="eyebrow">LEMBRETE DE ROLAGEM</div><h3>Dados Year Zero</h3><p><b>6</b> em qualquer dado ds (atributo, perícia ou equipamento) e <b>6</b> em estresse = sucesso.</p><p><b>1</b> em dado de estresse causa pânico; nesse resultado, não é possível forçar a rolagem.</p><p>Ao forçar sem pânico, cada dado ds que não mostrou 6 é rolado novamente — inclusive dados que mostraram 1. O estresse aumenta em 1.</p></section>
+      </aside>
+    </div>
+  </section>
+  <section class="tab-pane" data-pane="inventory" role="tabpanel" hidden>
+    <section class="panel inventory-panel"><div class="section-head"><div><div class="eyebrow">ITEN
