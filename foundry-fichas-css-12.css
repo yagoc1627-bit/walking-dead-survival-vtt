@@ -1,0 +1,21 @@
+.portrait-picker{left:5px;right:5px}
+#survivorWorkspace .portrait-remove{bottom:25px;right:5px;background:#762a30;color:#fff;border-color:#b17b6a}
+#survivorWorkspace .portrait-frame:focus-within .portrait-picker,#survivorWorkspace .portrait-picker:hover,#survivorWorkspace .portrait-remove:hover{background:#762a30;color:#fff}
+#survivorWorkspace .section-head{position:relative;z-index:1;align-items:center;border-bottom:1px solid #7b7466;padding-bottom:8px;margin-bottom:10px}
+#survivorWorkspace .section-head h2,#survivorWorkspace .panel>h2,#survivorWorkspace .roller-panel h2{font:700 18px/1.15 Georgia,"Times New Roman",serif;color:var(--sheet-ink);margin:4px 0 0}
+#survivorWorkspace .section-head .hint{font-size:10px;text-align:right}
+#survivorWorkspace .ability-panel{padding:12px 14px;margin-bottom:12px}
+#survivorWorkspace .ability-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid #797264;background:#b8b2a1}
+#survivorWorkspace .attribute-card{min-width:0;border:0;border-right:1px solid #777165;border-bottom:1px solid #777165;border-radius:0;background:linear-gradient(145deg,#d0cbbb,#bcb6a5);box-shadow:inset 0 0 0 2px #fff2;overflow:hidden}
+#survivorWorkspace .attribute-card:nth-child(4n){border-right:0}
+#survivorWorkspace .attribute-card:nth-last-child(-n+4){border-bottom:0}
+#survivorWorkspace .attribute-head{min-height:36px;padding:6px 8px;background:linear-gradient(90deg,#332f29,#484237);border-bottom:1px solid #8c806a;color:#eee7d7}
+#survivorWorkspace .roll-name{color:#eee3c9;font:700 12px/1.1 Impact,"Arial Narrow",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;overflow-wrap:anywhere}
+#survivorWorkspace .roll-name:hover{color:#fff;text-decoration:none;text-shadow:0 0 8px #dfb568}
+#survivorWorkspace .score{color:#d1c7ae;font:700 8px/1 system-ui,sans-serif;text-transform:uppercase}
+#survivorWorkspace .score input,#survivorWorkspace .skill-row input{height:28px;max-width:40px;padding:3px!important;text-align:center;background:#e8e2d3!important;color:#302d28!important;font:bold 13px Georgia,serif!important}
+#survivorWorkspace .skill-list{padding:2px 8px}
+#survivorWorkspace .skill-row{min-height:29px;border-bottom:1px solid #89827280}
+#survivorWorkspace .skill-row .roll-name{color:#37332c;font:700 10px/1.15 system-ui,sans-serif;letter-spacing:0;text-transform:none}
+#survivorWorkspace .sheet-tabs{position:relative;z-index:1;gap:0;overflow:visible;margin:0;padding:0;background:#aaa493;border:1px solid #762a30;border-bottom:3px solid #762a30;box-shadow:0 2px 5px #0006}
+#survivorWorkspace .tab-button{flex:1;border:0;border-right:1px solid #817a6c;border-bottom:3px solid transparent;padding:9px 8px;color:#3c382f;font:7
