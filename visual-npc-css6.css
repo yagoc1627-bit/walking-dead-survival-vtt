@@ -1,0 +1,3 @@
+
+@media(max-width:620px){#npcWorkspace .npc-nameplate{grid-template-columns:62px minmax(0,1fr);border-bottom:1px solid #777264}#npcWorkspace .npc-portrait{max-width:62px}}
+@media(max-width:400px){#npcWorkspace .npc-nameplate{grid-template-columns:62px minmax(0,1fr)}}
