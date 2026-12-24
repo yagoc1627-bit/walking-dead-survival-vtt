@@ -1,4 +1,14 @@
-}
+    weapon: () => { addNum("Bônus", "bonus", -20, 20); addNum("Dano", "damage", 0, 99); addNum("Peso", "weight", 0, 999); root.append(npcDialogField("Perícia da arma", "skill", base.skill, "select", { choices: NPC_SKILLS })); },
+      armor: () => { addNum("Proteção", "protection", 0, 99); addNum("Penalidade de agilidade", "agility", 0, 99); },
+      gear: () => { addNum("Peso", "weight", 0, 999); addNum("Bônus", "bonus", -20, 20); },
+      vehicle: () => { addNum("Casco", "hull", 0, 99); addNum("Armadura", "armor", 0, 99); addNum("Manobrabilidade", "maneuverability", -20, 20); addNum("Dano", "damage", 0, 99); },
+    };
+    typeFields[base.type]?.();
+    root.querySelector('[name="type"]')?.addEventListener("change", () => {
+      const fields = Object.fromEntries([...root.querySelectorAll("input,select,textarea")].map(el => [el.name, el.type === "checkbox" ? el.checked : el.value]));
+      openNpcEntryEditor(group, fields.type, id, fields);
+    });
+  }
   q("#npcEditorDialog").showModal();
 }
 function saveNpcEntry() {
@@ -19,19 +29,4 @@ function saveNpcEntry() {
 function exportNpcBackup() {
   if (!hasGmAccess()) return;
   const blob = new Blob([JSON.stringify({ format: "twdu-owlbear-npcs", version: 1, selectedId: npcBook.selectedId, npcs: npcBook.npcs }, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = "npcs-twdu-backup.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-async function importNpcBackup(file) {
-  if (!hasGmAccess() || !file) return;
-  try {
-    if (file.size > 2_000_000) throw new Error("Arquivo grande demais");
-    const parsed = JSON.parse(await file.text());
-    if (!hasGmAccess()) return;
-    if (parsed?.format !== "twdu-owlbear-npcs" && !Array.isArray(parsed?.npcs)) throw new Error("Formato de backup de NPCs inválido");
-    if (!confirm("Substituir a coleção atual de NPCs por este backup? A ficha de sobrevivente será preservada.")) return;
-    npcBook = normalizeNpcBook(parsed); renderNpcBook(); scheduleNpcSave();
-  } catch (err) { console.warn("Importação de NPCs recusada", err); alert("Não consegui ler esse backup de NPCs. Escolha um JSON válido exportado pela extensão."); }
-  finally { q("#npcFileInput").value = ""; }
-}
-function attachNpcEvents() {
-  bindPortraitInput("npcPortraitInput", value => { const npc = npcCurren
+  const url = URL.createObjectURL(blob), link = document.createElement("a"); link.href = url; link.download = "npcs-twdu-ba

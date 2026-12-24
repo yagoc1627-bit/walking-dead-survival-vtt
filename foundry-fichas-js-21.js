@@ -1,4 +1,19 @@
-t(); if (npc && hasGmAccess()) { npc.portrait = value; scheduleNpcSave(); } }, hasGmAccess, "npcPortraitImage", "npcPortraitRemove", "npcPortraitEmpty", () => npcCurrent()?.portrait || "");
+ckup.json"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+async function importNpcBackup(file) {
+  if (!hasGmAccess() || !file) return;
+  try {
+    if (file.size > 2_000_000) throw new Error("Arquivo grande demais");
+    const parsed = JSON.parse(await file.text());
+    if (!hasGmAccess()) return;
+    if (parsed?.format !== "twdu-owlbear-npcs" && !Array.isArray(parsed?.npcs)) throw new Error("Formato de backup de NPCs inválido");
+    if (!confirm("Substituir a coleção atual de NPCs por este backup? A ficha de sobrevivente será preservada.")) return;
+    npcBook = normalizeNpcBook(parsed); renderNpcBook(); scheduleNpcSave();
+  } catch (err) { console.warn("Importação de NPCs recusada", err); alert("Não consegui ler esse backup de NPCs. Escolha um JSON válido exportado pela extensão."); }
+  finally { q("#npcFileInput").value = ""; }
+}
+function attachNpcEvents() {
+  bindPortraitInput("npcPortraitInput", value => { const npc = npcCurrent(); if (npc && hasGmAccess()) { npc.portrait = value; scheduleNpcSave(); } }, hasGmAccess, "npcPortraitImage", "npcPortraitRemove", "npcPortraitEmpty", () => npcCurrent()?.portrait || "");
   q("#survivorModeBtn").addEventListener("click", () => setNpcMode(false));
   q("#npcModeBtn").addEventListener("click", () => setNpcMode(true));
   q("#newNpcBtn").addEventListener("click", createNpc);
@@ -10,11 +25,4 @@ t(); if (npc && hasGmAccess()) { npc.portrait = value; scheduleNpcSave(); } }, h
   q("#npcSkills").addEventListener("change", e => { if (e.target.matches("[data-npc-skill]")) saveNpcField(`skill:${e.target.dataset.npcSkill}`, e.target.value); });
   q("#npcBonus").addEventListener("input", e => { e.target.value = clamp(e.target.value, -12, 12); });
   q("#npcSkills").addEventListener("click", e => { const btn = e.target.closest("[data-npc-roll-skill]"); if (btn) rollNpc(btn.dataset.npcRollSkill); });
-  q("#npcIssues").addEventListener("click", handleNpcEntryClick); q("#npcInventory").addEventListener("click", handleNpcEntryClick);
-  function handleNpcEntryClick(e) {
-    if (!hasGmAccess()) return;
-    const edit = e.target.closest("[data-npc-entry-edit]");
-    if (edit) { const group = edit.dataset.npcEntryGroup, npc = npcCurrent(), list = group === "issue" ? npc?.issues : npc?.inventory, item = list?.find(x => x.id === edit.dataset.npcEntryEdit); if (item) openNpcEntryEditor(group, item.type, item.id); return; }
-    const del = e.target.closest("[data-npc-entry-delete]");
-    if (del) { const group = del.dataset.npcEntryGroup, npc = npcCurrent(), list = group === "issue" ? npc?.issues : npc?.inventory, item = list?.find(x => x.id === del.dataset.npcEntryDelete); if (item && confirm(`Excluir “${item.name}”?`)) { if (group === "issue") npc.issues = npc.issues.filter(x => x.id !== item.id); else npc.inventory = npc.inventory.filter(x => x.id !== item.id); renderNpcEntries(npc); scheduleNpcSave(); } return; }
-    const weapon = e.target.closest("[d
+  q("#npcIssues").addEventListener("click", handleNpcEntryClick); q("#npcInventory").addEventListen
