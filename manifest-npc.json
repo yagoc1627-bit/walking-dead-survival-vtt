@@ -1,6 +1,6 @@
 {
   "name": "TWDU - Ficha de Sobrevivente",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "manifest_version": 1,
   "author": "Projeto comunitario TWDU Owlbear",
   "description": "Fichas de sobreviventes e NPCs para The Walking Dead Universe RPG.",
@@ -9,7 +9,7 @@
   "action": {
     "title": "Fichas TWDU",
     "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/icon.svg",
-    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/npc-index.html",
+    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/visual-npc-index.html",
     "width": 720,
     "height": 760
   }
