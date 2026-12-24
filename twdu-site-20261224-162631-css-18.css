@@ -1,0 +1,6 @@
+ding:0 12px}}
+@media(max-width:520px){.topbar{padding:10px 12px}.tools .button{min-height:38px}.site-guide{padding:0 12px}.guide-intro,.guide-steps,.privacy-note{box-shadow:none}.backup-tip{line-height:1.4}}
+@media(max-width:360px){.guide-steps{gap:5px}.guide-steps p{font-size:8px}.guide-steps strong{font-size:9px}.site-guide{padding:0 8px}main{padding:0 8px}}
+@media(max-width:760px){#survivorWorkspace .roller-panel{position:static}}
+@media(max-width:520px){.tools:has(#npcModeBtn:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}.tools:has(#npcModeBtn:not([hidden])) .button{font-size:8px;padding:6px 2px;overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
