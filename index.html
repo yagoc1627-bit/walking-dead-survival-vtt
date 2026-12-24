@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151817"><meta name="description" content="Ficha e rolagens para The Walking Dead Universe em Owlbear Rodeo.">
+  <title>TWDU — Sobrevivente</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="mark">✳</span><div><small>THE WALKING DEAD UNIVERSE</small><h1>Ficha de sobrevivente</h1></div></div><div class="tools"><span id="saveState" class="save-state">Salvo neste navegador</span><button id="exportBtn" class="button ghost">Exportar</button><button id="importBtn" class="button ghost">Importar</button><input id="fileInput" type="file" accept="application/json,.json" hidden><button id="newBtn" class="button danger-outline">Nova ficha</button></div></header>
+<main>
+  <div id="embedNotice" class="notice" hidden></div>
+  <section class="identity panel">
+    <div class="identity-title"><div class="eyebrow">REGISTRO DE CAMPO</div><h2>Quem ainda está de pé?</h2><p>Preencha sua ficha. As alterações são salvas automaticamente.</p></div>
+    <div class="identity-fields">
+      <label class="wide">Nome do personagem<input name="name" placeholder="Nome do sobrevivente" maxlength="80"></label>
+      <label>Arquétipo<input name="archetype" placeholder="Ex.: Médica, fora da lei"></label>
+      <label>Âncora pessoal<input name="pcAnchor" placeholder="Quem ou o que te mantém humano?"></label>
+      <label class="wide">Descrição<textarea name="description" rows="2" placeholder="Aparência, passado, detalhes..."></textarea></label>
+      <label class="wide">Motivação / Drive<input name="drive" placeholder="O que você precisa fazer?"></label>
+      <label class="checkline"><input type="checkbox" name="driveUsed"> Motivação usada nesta sessão</label>
+    </div>
+  </section>
+  <div class="columns">
+    <div class="main-col">
+      <section class="panel stats-panel">
+        <div class="section-head"><div><div class="eyebrow">CONDIÇÃO</div><h2>Estado do sobrevivente</h2></div></div>
+        <div class="resource-grid">
+          <label class="resource health"><span>Vitalidade</span><select name="health.value" aria-label="Vitalidade"><option value="3">Ileso — 3</option><option value="2">Escoreado — 2</option><option value="1">Machucado — 1</option><option value="0">Acabado — 0</option></select></label>
+          <label class="resource"><span>Estresse</span><div class="stepper"><button type="button" data-step="stress.value" data-delta="-1" aria-label="Diminuir estresse">−</button><input name="stress.value" type="number" min="0" max="10" value="0"><button type="button" data-step="stress.value" data-delta="1" aria-label="Aumentar estresse">+</button></div><small>Dados de estresse na rolagem</small></label>
+          <label class="resource"><span>Experiência</span><input name="experience.value" type="number" min="0" max="999" value="0"></label>
+        </div>
+      </section>
+      <section class="panel abilities-panel">
+        <div class="section-head"><div><div class="eyebrow">ATRIBUTOS & PERÍCIAS</div><h2>O que você consegue fazer?</h2></div><span class="hint">Toque no nome para rolar</span></div>
+        <div id="abilities" class="ability-grid"></div>
+        <div class="roll-options"><label>Dados de equipamento extras <input id="gearDice" type="number" min="0" max="12" value="0"></label><label>Bônus de situação <input id="bonusDice" type="number" min="0" max="12" value="0"></label></div>
+      </section>
+      <section class="panel notes-panel"><div class="section-head"><div><div class="eyebrow">ANOTAÇÕES</div><h2>O que não pode esquecer</h2></div></div><textarea name="notes.value" rows="6" placeholder="Anotações, ferimentos críticos, objetivos e lembretes..."></textarea></section>
+    </div>
+    <aside class="side-col">
+      <section class="panel roller-panel"><div class="eyebrow">YEAR ZERO ENGINE</div><h2>Última rolagem</h2><div id="rollResult" class="roll-result empty">Escolha um atributo ou perícia para testar.</div><div id="rollDice" class="dice-row"></div><div class="roll-actions"><button id="pushBtn" class="button primary" disabled>Forçar rolagem</button><span id="pushHint" class="hint">Ao forçar, o estresse aumenta em 1.</span></div><div id="rollHistory" class="history"></div></section>
+      <section class="panel quickref"><div class="eyebrow">LEMBRETE</div><h3>Como ler os dados</h3><p><b>6</b> em dado base, perícia ou equipamento = sucesso.</p><p><b>1</b> em dado de estresse = risco de pânico.</p><p>Forçar a rolagem mantém os 1 e 6; outros dados são rolados de novo. O estresse aumenta em 1.</p></section>
+      <section class="panel limitations"><div class="eyebrow">VERSÃO OWLBEAR</div><p>Ficha compacta e rolagens básicas. Não substitui o sistema completo do Foundry: itens, inventário, talentos, ferimentos críticos e automações de campanha não estão implementados.</p></section>
+    </aside>
+  </div>
+  <footer>Projeto independente da comunidade. The Walking Dead Universe RPG é propriedade de seus respectivos titulares; sem vínculo ou endosso oficial.</footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>
