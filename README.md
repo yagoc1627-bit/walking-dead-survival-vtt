@@ -1,31 +1,21 @@
 # TWDU — Ficha de Sobrevivente para Owlbear Rodeo
 
-Protótipo independente de ficha compacta em português (Brasil), com rolagens Year Zero, armazenamento local/metadados do jogador no Owlbear e exportação/importação JSON. Pensado para hospedar como site estático, inclusive em GitHub Pages: todos os caminhos de assets são relativos.
+Adaptação comunitária independente, em português, inspirada na ficha do sistema TWDU fornecido para Foundry VTT. Não é um port completo nem oficial.
 
-## Testar e instalar
+## Instalação
 
-1. Publique o conteúdo desta pasta em um host HTTPS estático (por exemplo, GitHub Pages). Não é necessário compilar.
-2. No Owlbear Rodeo, adicione a extensão usando a URL HTTPS para `manifest.json` publicado.
-3. Abra **Ficha TWDU**, preencha e role tocando no nome de um atributo ou perícia.
-4. Use **Exportar** para guardar um JSON e **Importar** para recuperar a ficha em outro navegador.
+No Owlbear Rodeo adicione a extensão pelo manifesto `https://yagoc1627-bit.github.io/walking-dead-survival-vtt/manifest-v3.json`. Abra a ação Ficha TWDU. Faça backup pelo botão Exportar JSON; use Importar para restaurar.
 
-Para executar fora do Owlbear em desenvolvimento: `python3 -m http.server 8000`, depois acesse `http://localhost:8000`.
+## Recursos
 
-## Regras implementadas
+Ficha de personagem com quatro atributos, 12 perícias, saúde, estresse, experiência, âncoras e motivação; abas de inventário com armas e equipamentos, talentos, ferimentos críticos e notas. Dados comuns e de estresse contam 6 como sucesso. O 1 no dado de estresse indica pânico e impede forçar; ao forçar, os dados comuns que não são 6 são rolados novamente e um dado de estresse é acrescentado.
 
-- Atributos: Força, Agilidade, Astúcia e Empatia.
-- Perícias por atributo: Lutar, Forçar, Suportar; Mobilidade, Atirar, Furtividade; Patrulhar, Sobrevivência, Tecnologia; Liderança, Manipulação e Medicina.
-- Rolagem de atributo/perícia com dados base, perícia, estresse e dados de equipamento/situação opcionais.
-- Cada 6 em dados base/perícia/equipamento conta sucesso. Um 1 nos dados de estresse é destacado como risco de pânico.
-- Forçar uma vez: re-roda dados elegíveis (base/equipamento não repetem 1 ou 6; perícia não repete 6; estresse não repete 1 ou 6), adiciona um dado de estresse e aumenta estresse em 1.
-- Estado de vitalidade (bloqueia testes quando Acabado), anotações, valores de ficha, save automático, export/import e reset manual com confirmação.
+Os dados são armazenados no navegador e, quando conectado ao Owlbear, nos metadados do jogador. Esses metadados podem ser acessíveis a outras extensões; não inclua informações sensíveis. A sincronização com o Owlbear não foi testada em uma sala real.
 
-As regras de rolagem são uma implementação compacta inspirada no dado Year Zero; trate o livro e as regras oficiais como fonte final, especialmente em procedimentos de pânico, combate e efeitos de equipamento.
+## Limitações
 
-## Escopo e limitações
-
-Não é um port integral do Foundry VTT nem do sistema inteiro. Não há inventário/equipamentos detalhados, talentos, ferimentos críticos, ataques/armas, relógios de campanha, fichas de NPC/animais, automações de Haven/campanha ou sincronização de ficha do Foundry. No Owlbear, a ficha usa uma chave namespaced nos metadados do jogador atual. Metadados são compartilháveis no ambiente de extensões do Owlbear; não use a ficha para dados pessoais sensíveis. Para transferir para outra conta, use exportação/importação. O SDK 3.1.0 é carregado dinamicamente do jsDelivr quando aberto dentro do Owlbear; sem SDK, a ficha funciona em `localStorage` do navegador. O manifesto segue a estrutura documentada do Owlbear (manifest v1, popover como URL, tamanhos no nível da ação, paths relativos). A validação em Chromium headless não substitui uma conferência com o app/conta Owlbear real.
+Não importa automaticamente o mundo ou os personagens do Foundry e não reproduz todas as fichas e automações do sistema original, como fichas de NPC, animais, abrigos e desafios, chat integrado e gestão completa de campanha. Os itens são cadastrados manualmente. A interface não é uma cópia visual exata. Recorra às regras oficiais para procedimentos não implementados.
 
 ## Créditos e licença
 
-Este protótipo é distribuído sob GPL-3.0; veja [NOTICE.md](NOTICE.md) e [licença GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.txt). O sistema de referência está em [DrOgres/twdu](https://github.com/DrOgres/twdu). Extensão comunitária não oficial.
+Extensão independente não oficial sob GPL-3.0. Créditos e limites em [NOTICE.md](NOTICE.md) e licença integral em [LICENSE](LICENSE).
