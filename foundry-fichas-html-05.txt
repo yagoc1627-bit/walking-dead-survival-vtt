@@ -1,0 +1,13 @@
+     <section class="panel quickref"><div class="eyebrow">LEMBRETE DE ROLAGEM</div><h3>Dados Year Zero</h3><p><b>6</b> em qualquer dado ds (atributo, perícia ou equipamento) e <b>6</b> em estresse = sucesso.</p><p><b>1</b> em dado de estresse causa pânico; nesse resultado, não é possível forçar a rolagem.</p><p>Ao forçar sem pânico, cada dado ds que não mostrou 6 é rolado novamente — inclusive dados que mostraram 1. O estresse aumenta em 1.</p></section>
+      </aside>
+    </div>
+  </section>
+  <section class="tab-pane" data-pane="inventory" role="tabpanel" hidden>
+    <section class="panel inventory-panel"><div class="section-head"><div><div class="eyebrow">ITENS DO SOBREVIVENTE</div><h2>Inventário</h2><p class="muted small">Registre armas, armaduras e equipamentos. Marque o que está equipado para a visão geral.</p></div><button class="button primary" type="button" data-add="item">＋ Adicionar item</button></div><div class="capacity-line"><span>Itens equipados</span><strong id="encumbrance">0 de 8 pontos de peso</strong></div><div id="inventoryList" class="entry-list"></div></section>
+  </section>
+  <section class="tab-pane" data-pane="talents" role="tabpanel" hidden>
+    <section class="panel"><div class="section-head"><div><div class="eyebrow">CAPACIDADES DO SOBREVIVENTE</div><h2>Talentos</h2><p class="muted small">Registre habilidades especiais e seus efeitos; os detalhes são editáveis.</p></div><button class="button primary" type="button" data-add="talent">＋ Adicionar talento</button></div><div id="talentsList" class="entry-list"></div></section>
+  </section>
+  <section class="tab-pane" data-pane="bioNotes" role="tabpanel" hidden>
+    <div class="columns bio-columns"><section class="panel"><div class="eyebrow">HISTÓRIA</div><h2>Biografia</h2><label class="block-label">Descrição<textarea name="description" data-mirror="description" rows="8" maxlength="2000" placeholder="Aparência, história e detalhes que definem a pessoa..."></textarea></label></section>
+      <section class="panel"><div class="eyebrow">LEMBRETES DE CAMPO</div><h2>Notas</h2><label class="block-label">Anotações<textarea name="notes.value" rows="8" maxlength="6000" placeholder="Objetivos, relações, consequências, detalhes da campanha..."></textarea></label><label class="block-label spaced">Bandeiras / tags<input name="flags.value" maxlength="500" placeholder="Ex.: líder, ferido, grupo norte"></label><label class="block-label spaced">Metadados adicionais (JSON)<textarea name="foundryMetadata.value" rows="5" maxlength="8000" spellcheck="false" placeholder="{}"></textarea></label><small id="metadataStatus" class="hint">Objeto JSON opcional; guardado com a ficha no Owlbear.</small></secti
