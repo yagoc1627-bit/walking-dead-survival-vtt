@@ -1,0 +1,26 @@
+ard .npc-roll-name{width:100%;height:36px;padding:7px 9px;border:0;border-radius:0;border-bottom:1px solid #676358;background:#3b3932;color:#e2dece;text-align:left;text-transform:uppercase;letter-spacing:.045em;font:700 11px/1.2 Impact,"Arial Narrow",system-ui,sans-serif}
+#npcWorkspace .npc-skill-card .npc-roll-name:hover{background:#514c40;color:#fff}
+#npcWorkspace .npc-level-label{padding:6px 8px;gap:3px;text-transform:uppercase;letter-spacing:.08em;color:#a9a494;font-size:8px}
+#npcWorkspace .npc-level-label select{padding:5px 7px;border-color:#656157;font-size:10px;background:#1c1b18}
+#npcWorkspace .npc-situational{border-top:1px solid #625f55;padding-top:9px;margin-top:10px}
+#npcWorkspace .npc-situational label{color:#c6c1b3;text-transform:uppercase;letter-spacing:.07em}
+#npcWorkspace .npc-situational input{background:#1e1d19}
+#npcWorkspace .npc-sheet-tabs{display:flex;gap:0;margin:0;padding:0;background:#aaa695;border:1px solid #711f28;border-bottom:3px solid #711f28;box-shadow:0 2px 5px #0006}
+#npcWorkspace .npc-sheet-tabs a{flex:1;padding:9px 13px;color:#34312a;text-decoration:none;text-transform:uppercase;text-align:center;font:20px/1.15 Impact,"Arial Narrow",system-ui,sans-serif;letter-spacing:.06em;border-right:1px solid #807b6d}
+#npcWorkspace .npc-sheet-tabs a:last-child{border:0}
+#npcWorkspace .npc-sheet-tabs a:hover{background:#c4c0b1;color:#6e252b}
+#npcWorkspace .npc-inventory-panel{border-top:0;border-radius:0 0 1px 1px;margin-bottom:12px}
+#npcWorkspace .npc-inventory-panel .entry{border-radius:1px;background:#282722;border-color:#666257}
+#npcWorkspace .npc-roll-panel{margin:0 0 12px}
+#npcWorkspace .npc-roll-panel h2{margin:5px 0 11px}
+#npcWorkspace .npc-secret-badge{border-radius:1px;border-color:#9a6b45;color:#e1c896}
+#npcWorkspace .npc-entry.injury-entry{border-left:3px solid #883c3b}
+#npcWorkspace .npc-entry .entry-icon{border-radius:1px;background:#353128;border-color:#80705b;color:#d1bd91}
+#npcWorkspace .roll-result{border:1px solid #5d594f;border-radius:1px;background:#201f1b;color:#c9c4b7}
+#npcWorkspace .roll-result.live{border-left:3px solid #9b3f3b}
+#npcWorkspace .die{border-radius:2px}
+#npcWorkspace .npc-manager .empty-note{border-color:#777264}
+#npcWorkspace .npc-tools .button{font-size:11px}
+#npcWorkspace .npc-manager .section-head>div p{max-width:640px}
+#npcWorkspace [id$="Panel"]{scroll-margin-top:12px}
+@media(max-width:900px){#npcWorkspace .npc-sheet-topgrid{grid-template-columns:1fr}#npcWorkspace .npc-identity{border-right:1px solid var(--npc-line);border-radius:1px 1px 0 0}#npcWorkspace .npc-issues-panel{border-radius:0 0 1px 1px}#npcWorkspace .npc-skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-
