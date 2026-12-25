@@ -1,0 +1,23 @@
+head{align-items:flex-start;flex-direction:column}#survivorWorkspace .section-head .hint{text-align:left}#survivorWorkspace .resource-grid{grid-template-columns:1fr}#survivorWorkspace .ability-grid{grid-template-columns:1fr}#survivorWorkspace .attribute-card,#survivorWorkspace .attribute-card:nth-child(2n),#survivorWorkspace .attribute-card:nth-child(4n){border-right:0;border-bottom:1px solid #777165}#survivorWorkspace .attribute-card:last-child{border-bottom:0}#survivorWorkspace .tab-button{font-size:12px;letter-spacing:0;padding:8px 3px}#survivorWorkspace .tab-count{min-width:16px;height:16px;padding:0 3px;font-size:9px}#survivorWorkspace .inline-field{align-items:center}}
+@media(max-width:520px){#survivorWorkspace .sheet-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#survivorWorkspace .tab-button{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.15}}
+@media(max-width:760px){#survivorWorkspace .side-col{grid-row:auto}}
+#survivorWorkspace .small-button{background:#762a30;border-color:#762a30;color:#f4ead8}
+
+
+/* Final fidelity pass: square-edged dossier hierarchy, readable controls, and mobile toolbar. */
+#survivorWorkspace .identity{grid-template-columns:minmax(300px,.9fr) minmax(0,2fr);gap:12px}
+#survivorWorkspace .identity-title{grid-template-columns:142px minmax(0,1fr);gap:13px}
+#survivorWorkspace .pc-portrait{width:142px;height:198px}
+#survivorWorkspace .identity-title h2{font-family:"Arial Narrow","Liberation Sans Narrow",Impact,system-ui,sans-serif;font-size:22px;letter-spacing:.01em}
+#survivorWorkspace .section-head h2,#survivorWorkspace .panel>h2,#survivorWorkspace .roller-panel h2{font-family:"Arial Narrow","Liberation Sans Narrow",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+#survivorWorkspace .roll-options label,#survivorWorkspace .block-label{color:#403b32}
+#survivorWorkspace .roll-options label input,#survivorWorkspace .block-label input,#survivorWorkspace .block-label textarea{margin-top:5px}
+#survivorWorkspace .resource-grid{align-items:stretch}
+#survivorWorkspace .resource{min-width:0}
+#survivorWorkspace .resource input,#survivorWorkspace .resource select{min-width:0}
+#survivorWorkspace .attribute-head{font-family:"Arial Narrow","Liberation Sans Narrow",Impact,system-ui,sans-serif}
+#survivorWorkspace .skill-row .roll-name{font-size:11px}
+#npcWorkspace .npc-roll-panel h2,#npcWorkspace .section-head h2{font-family:"Arial Narrow","Liberation Sans Narrow",Impact,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+#npcWorkspace .npc-identity-fields textarea{color:#e6e2d5}
+@media(max-width:760px){
+  #survivorWorkspace .identity{grid-template-columns:minmax(0,
