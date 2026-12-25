@@ -1,0 +1,8 @@
+wdu-player-ui #survivorWorkspace .resource{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}
+  body.twdu-player-ui #survivorWorkspace .resource small,body.twdu-player-ui #survivorWorkspace .resource .twdu-status-meter{grid-column:1/-1}
+  body.twdu-player-ui #survivorWorkspace .twdu-risk-health,body.twdu-player-ui #survivorWorkspace .twdu-risk-stress,body.twdu-player-ui #survivorWorkspace .twdu-risk-load{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.twdu-player-ui #survivorWorkspace .button,body.twdu-player-ui #survivorWorkspace .icon-button,
+  body.twdu-player-ui .twdu-bottom-tabs button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease}
+}
