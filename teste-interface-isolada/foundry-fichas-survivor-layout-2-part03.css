@@ -1,0 +1,7 @@
+pace .attribute-head{padding:9px 8px 10px}body.twdu-player-ui #survivorWorkspace .resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}body.twdu-player-ui #survivorWorkspace .resource{padding:8px 7px}body.twdu-player-ui #survivorWorkspace .resource.health select{font-size:9px;padding:4px 5px}}
+@media(max-width:380px){body.twdu-player-ui #survivorWorkspace .identity-fields.twdu-identity-details{grid-template-columns:1fr}body.twdu-player-ui #survivorWorkspace .identity-fields.twdu-identity-details>.wide{grid-column:1}body.twdu-player-ui #survivorWorkspace .resource-grid{grid-template-columns:1fr}body.twdu-player-ui #survivorWorkspace .resource small{min-height:0}}
+
+
+/* Keep attribute values in the dark teal player palette despite legacy !important input colors. */
+body.twdu-player-ui #survivorWorkspace .attribute-head .score input[name^="attributes."]{background:#183337!important;color:#a9ded0!important;border:1px solid #3e7772!important;border-radius:7px!important;font:800 32px/1 system-ui,sans-serif!important;padding:0!important;text-align:center!important;box-shadow:inset 0 1px 4px #071315aa!important;appearance:textfield;-moz-appearance:textfield}
+body.twdu-player-ui #survivorWorkspace .attribute-head .score input[name^="attributes."]:focus{outline:2px solid #75c4b3!important;outline-offset:2px;border-color:#75c4b3!important}
