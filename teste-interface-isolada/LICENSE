@@ -1,0 +1,3 @@
+SPDX-License-Identifier: GPL-3.0-only
+
+This project is distributed under the GNU General Public License, version 3 (GPL-3.0-only). The full, verbatim license text is stored in order in `license-text/GPL-3.0-part-01.txt` through `license-text/GPL-3.0-part-04.txt`; concatenate those four files to reconstruct the complete text. Official reference: https://www.gnu.org/licenses/gpl-3.0.txt
