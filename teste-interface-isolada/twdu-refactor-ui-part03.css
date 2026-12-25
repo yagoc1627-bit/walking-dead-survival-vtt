@@ -1,0 +1,30 @@
+nter!important;border:1px solid #3f7777!important;border-radius:6px!important;background:#112628!important;color:#bce8dc!important;font-size:27px!important;font-weight:850!important;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 4px #0007!important;appearance:textfield;-moz-appearance:textfield}
+body.twdu-player-ui #survivorWorkspace .attribute-head .score input::-webkit-inner-spin-button,body.twdu-player-ui #survivorWorkspace .attribute-head .score input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body.twdu-player-ui #survivorWorkspace .skill-list{display:grid;gap:0;padding:5px 9px 7px;background:#10191b}
+body.twdu-player-ui #survivorWorkspace .skill-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:7px;align-items:center;min-width:0;padding:5px 0;border-bottom:1px solid #253638}
+body.twdu-player-ui #survivorWorkspace .skill-row:last-child{border-bottom:0}
+body.twdu-player-ui #survivorWorkspace .skill-row .roll-name{min-width:0;padding:3px 0;color:#c4d2cc;font-size:11px;text-align:left;white-space:normal}
+body.twdu-player-ui #survivorWorkspace .skill-row .roll-name:hover{color:#76c5be}
+body.twdu-player-ui #survivorWorkspace .skill-row input{width:36px;height:30px;padding:0;text-align:center;color:#f2f5ef;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+body.twdu-player-ui #survivorWorkspace .skill-row input::-webkit-inner-spin-button,body.twdu-player-ui #survivorWorkspace .skill-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+body.twdu-player-ui #survivorWorkspace .twdu-attr-stepper{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;align-items:center;width:100%}
+body.twdu-player-ui #survivorWorkspace .twdu-attr-stepper button,
+body.twdu-player-ui #survivorWorkspace .resource .stepper button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #497075;border-radius:7px;background:#173033;color:#c4e7dc;font-size:20px;font-weight:800;line-height:1}
+body.twdu-player-ui #survivorWorkspace .twdu-attr-stepper button:hover,
+body.twdu-player-ui #survivorWorkspace .resource .stepper button:hover{background:#245457;border-color:#69aaa9}
+
+/* Status, clear increment/decrement controls, and critical-state emphasis. */
+body.twdu-player-ui #survivorWorkspace .stats-panel,body.twdu-player-ui #survivorWorkspace .injuries-panel,
+body.twdu-player-ui #survivorWorkspace .roll-panel{margin-top:12px}
+body.twdu-player-ui #survivorWorkspace .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+body.twdu-player-ui #survivorWorkspace .resource{display:grid;align-content:start;gap:7px;min-width:0;padding:11px;border:1px solid #354c4f;border-radius:8px;background:linear-gradient(150deg,#142224,#10191b);color:#e0e9e4}
+body.twdu-player-ui #survivorWorkspace .resource>span:first-child{color:#bed0c9;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+body.twdu-player-ui #survivorWorkspace .resource input,body.twdu-player-ui #survivorWorkspace .resource select{width:100%;height:38px;padding:6px 9px;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+body.twdu-player-ui #survivorWorkspace .resource .stepper{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:7px;align-items:center}
+body.twdu-player-ui #survivorWorkspace .resource .stepper button{width:38px;height:38px;font-size:22px}
+body.twdu-player-ui #survivorWorkspace .resource .stepper input{height:38px;text-align:center;font-size:18px}
+body.twdu-player-ui #survivorWorkspace .resource small{color:#99aaa4;font-size:10px;line-height:1.35}
+body.twdu-player-ui #survivorWorkspace .resource.health{border-color:#49765f;background:linear-gradient(145deg,#172823,#111c1b)}
+body.twdu-player-ui #survivorWorkspace .resource.health>span:first-child{color:#a6d0a0}
+body.twdu-player-ui #survivorWorkspace .resource.health select{border-color:#538263}
+body.twdu-player-ui #survi
