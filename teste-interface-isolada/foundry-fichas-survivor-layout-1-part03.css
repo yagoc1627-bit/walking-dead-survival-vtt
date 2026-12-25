@@ -1,0 +1,11 @@
+30444a;border-radius:12px;color:#d6e2de}
+body.twdu-player-ui #survivorWorkspace .resource small{color:#9aadaa}
+body.twdu-player-ui #survivorWorkspace input,body.twdu-player-ui #survivorWorkspace textarea,body.twdu-player-ui #survivorWorkspace select{background:#0b1417;color:#e8efeb;border:1px solid #34494d;border-radius:9px}
+body.twdu-player-ui #survivorWorkspace input::placeholder,body.twdu-player-ui #survivorWorkspace textarea::placeholder{color:#82918e;opacity:1}
+body.twdu-player-ui #survivorWorkspace .stepper button,body.twdu-player-ui #survivorWorkspace .button.ghost,body.twdu-player-ui #survivorWorkspace .button.small-button{background:#142226;border-color:#385358;color:#c8d9d4}
+body.twdu-player-ui #survivorWorkspace .button.primary{background:#286b68;border-color:#4d9790;color:#f1f8f4}
+body.twdu-player-ui #survivorWorkspace .roll-result{background:#101a1e;border:1px solid #34494d;color:#dce8e3;border-radius:10px}
+body.twdu-player-ui #survivorWorkspace .roll-result.live{border-left:3px solid #4f9a98}
+body.twdu-player-ui #survivorWorkspace .quickref{background:linear-gradient(145deg,#17262b,#10191c);border-color:#34494d;color:#d4dfdb}
+body.twdu-player-ui #survivorWorkspace .quickref h3,body.twdu-player-ui #survivorWorkspace .quickref p{color:#d4dfdb}
+body.twdu-player-ui #survivorWorkspace .entry{background:#111b20;border-color:#30444a;color:#dce8e3;border-radius:10px}

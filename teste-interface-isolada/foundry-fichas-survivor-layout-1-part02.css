@@ -1,0 +1,26 @@
+r-top:1px solid #2a3d41;box-shadow:0 -8px 26px #0007;backdrop-filter:blur(15px)}
+.twdu-player-ui .twdu-bottom-tabs button{min-height:54px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9cadaa;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
+.twdu-player-ui .twdu-bottom-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#183438,#122529);border-color:#3e7370;color:#c2e0d7;box-shadow:inset 0 1px #ffffff0c}
+.twdu-player-ui .twdu-bottom-tabs .tab-icon{font-size:18px;line-height:1}
+.twdu-player-ui.twdu-view-skills .identity,.twdu-player-ui.twdu-view-skills .stats-panel,.twdu-player-ui.twdu-view-skills .injuries-panel,.twdu-player-ui.twdu-view-skills .roll-panel,.twdu-player-ui.twdu-view-skills .quickref,.twdu-player-ui.twdu-view-skills .tab-pane{display:none!important}
+.twdu-player-ui.twdu-view-skills .ability-panel{display:block!important}.twdu-player-ui.twdu-view-skills .attribute-head{display:none!important}.twdu-player-ui.twdu-view-skills .skill-list{display:grid!important}
+.twdu-player-ui.twdu-view-character .attribute-head{display:flex}.twdu-player-ui.twdu-view-character .skill-list{display:none}
+.twdu-player-ui.twdu-view-equipment .identity,.twdu-player-ui.twdu-view-equipment .ability-panel,.twdu-player-ui.twdu-view-equipment .stats-panel,.twdu-player-ui.twdu-view-equipment .injuries-panel,.twdu-player-ui.twdu-view-equipment .roll-panel,.twdu-player-ui.twdu-view-equipment .quickref{display:none!important}
+.twdu-player-ui.twdu-view-equipment .tab-pane[hidden]{display:none!important}.twdu-player-ui.twdu-view-equipment .tab-pane:not([hidden]){display:block!important;margin-bottom:14px}
+.twdu-player-ui.twdu-view-equipment [data-pane="main"]{display:none!important}
+.twdu-player-ui .twdu-open-fullscreen{white-space:nowrap}
+@media(max-width:700px){.twdu-player-ui .topbar{align-items:flex-start;flex-wrap:wrap;gap:7px;padding-left:12px;padding-right:12px}.twdu-player-ui .tools{width:100%;overflow-x:auto;justify-content:flex-start}.twdu-player-ui .brand small{font-size:8px}.twdu-player-ui .identity-title{align-items:flex-start}.twdu-player-ui .pc-portrait{width:86px;height:108px;flex-basis:86px}.twdu-player-ui .identity-fields{grid-template-columns:1fr}.twdu-player-ui .twdu-bottom-tabs button{font-size:12px;min-height:50px}.twdu-player-ui main{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:no-preference){.twdu-player-ui .twdu-bottom-tabs button{transition:background .18s ease,border-color .18s ease,color .18s ease}}
+
+/* Higher-specificity player theme overrides the legacy dossier palette without changing NPC/GM presentation. */
+body.twdu-player-ui #survivorWorkspace .panel,
+body.twdu-player-ui #survivorWorkspace .identity{background:linear-gradient(145deg,rgba(21,34,39,.98),rgba(14,23,27,.99));border:1px solid #2a3b40;color:var(--twdu-ink);box-shadow:0 10px 28px #0003,inset 0 1px #ffffff08}
+body.twdu-player-ui #survivorWorkspace .identity{grid-template-columns:minmax(0,1fr);border-color:#36575a}
+body.twdu-player-ui #survivorWorkspace .identity-title{grid-template-columns:112px minmax(0,1fr);gap:16px}
+body.twdu-player-ui #survivorWorkspace .identity-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body.twdu-player-ui #survivorWorkspace .eyebrow{color:#80b8b0}
+body.twdu-player-ui #survivorWorkspace h2,body.twdu-player-ui #survivorWorkspace h3{color:#e4eeea}
+body.twdu-player-ui #survivorWorkspace label,body.twdu-player-ui #survivorWorkspace .hint,body.twdu-player-ui #survivorWorkspace .muted,body.twdu-player-ui #survivorWorkspace .empty-note{color:#a9b9b5}
+body.twdu-player-ui #survivorWorkspace .attribute-card{background:linear-gradient(160deg,#19282d,#101a1e);border:1px solid #30444a;border-radius:13px;color:#e6eeeb;box-shadow:inset 0 1px #ffffff08}
+body.twdu-player-ui #survivorWorkspace .attribute-head{border-color:#30444a}
+body.twdu-player-ui #survivorWorkspace .resource{background:#101a1e;border:1px solid #
