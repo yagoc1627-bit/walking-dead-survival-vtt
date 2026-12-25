@@ -1,0 +1,27 @@
+/* Player-sheet visual layer: deliberately separate from the fragmented legacy styles. */
+:root{--twdu-bg:#090f12;--twdu-panel:#111b20;--twdu-panel-raised:#17262b;--twdu-teal:#4f9a98;--twdu-teal-light:#8cc6bb;--twdu-line:#26383d;--twdu-ink:#e6eeeb;--twdu-muted:#9aadaa;}
+html,body{min-height:100%}
+body.twdu-player-ui{background-image:radial-gradient(ellipse at 50% -12%,#1e3539 0,transparent 50%),repeating-linear-gradient(112deg,rgba(151,184,173,.018) 0 1px,transparent 1px 5px),linear-gradient(180deg,#0b1215,#090e10 68%,#0d1619)!important;padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+.twdu-player-ui #npcWorkspace{background:transparent}
+.twdu-player-ui .topbar{position:sticky;top:0;z-index:15;background:rgba(8,15,18,.94);border-bottom:1px solid #263a3e;backdrop-filter:blur(14px);padding-top:10px;padding-bottom:10px}
+.twdu-player-ui .brand{gap:11px}.twdu-player-ui .brand .mark{color:var(--twdu-teal-light);filter:drop-shadow(0 0 8px #70b6aa55)}
+.twdu-player-ui .brand small{color:#80b8b0;letter-spacing:.18em}.twdu-player-ui .brand h1{color:#e4eeea;font-size:clamp(16px,2vw,21px)}
+.twdu-player-ui .tools{gap:8px}.twdu-player-ui .mode-button.active{background:#173337;border-color:#47817d;color:#b6ded4}
+.twdu-player-ui .panel,.twdu-player-ui .identity{background:linear-gradient(145deg,rgba(21,34,39,.97),rgba(14,23,27,.98));border:1px solid #2a3b40;border-radius:16px;box-shadow:0 10px 28px #0003,inset 0 1px #ffffff08}
+.twdu-player-ui .eyebrow{color:#80b8b0;letter-spacing:.16em}.twdu-player-ui h2,.twdu-player-ui h3{color:#e4eeea}
+.twdu-player-ui label,.twdu-player-ui .hint,.twdu-player-ui .muted,.twdu-player-ui .empty-note{color:#a9b9b5}
+.twdu-player-ui input,.twdu-player-ui textarea,.twdu-player-ui select{background:#0b1417;color:#e8efeb;border:1px solid #34494d;border-radius:9px}
+.twdu-player-ui input:focus,.twdu-player-ui textarea:focus,.twdu-player-ui select:focus{outline:2px solid #4f9a9866;border-color:#74b8ad}
+.twdu-player-ui .identity{padding:clamp(16px,3vw,28px);position:relative;overflow:hidden}
+.twdu-player-ui .identity:after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#4f9a98,#adc9a0,#4f9a98)}
+.twdu-player-ui .identity-title{align-items:center}.twdu-player-ui .pc-portrait{width:112px;height:132px;flex:0 0 112px;border-radius:14px;border:1px solid #547570;background:linear-gradient(145deg,#20383b,#101b1e);box-shadow:0 6px 20px #0006}
+.twdu-player-ui .pc-portrait img{width:100%;height:100%;object-fit:cover}.twdu-player-ui .portrait-empty{font-size:11px;color:#a8c0bb}
+.twdu-player-ui .portrait-picker{background:#101a1d;color:#b8d6ce;border:1px solid #45645f;border-radius:7px}
+.twdu-player-ui .identity-copy h2{font-size:clamp(23px,4vw,34px);margin:6px 0}.twdu-player-ui .identity-copy p{color:#9aaea9}
+.twdu-player-ui .identity-fields{margin-top:20px}.twdu-player-ui .ability-panel,.twdu-player-ui .stats-panel,.twdu-player-ui .injuries-panel{margin-top:14px}
+.twdu-player-ui .attribute-card{background:linear-gradient(160deg,#19282d,#101a1e);border:1px solid #30444a;border-radius:13px;box-shadow:inset 0 1px #ffffff08}
+.twdu-player-ui .attribute-head{border-color:#30444a}.twdu-player-ui .roll-name{color:#b0d5cd}.twdu-player-ui .roll-name:hover{color:#edf8f2}
+.twdu-player-ui .skill-row{border-color:#2b3b40}.twdu-player-ui .resource{background:#101a1e;border:1px solid #30444a;border-radius:12px}
+.twdu-player-ui .resource.health{border-color:#4a7773}.twdu-player-ui .button.primary{background:#286b68;border-color:#4d9790;color:#f1f8f4}.twdu-player-ui .button.ghost,.twdu-player-ui .button.small-button{background:#142226;border-color:#385358;color:#c8d9d4}
+.twdu-player-ui .sheet-tabs{display:none!important}
+.twdu-player-ui .twdu-bottom-tabs{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px max(10px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:rgba(8,14,17,.96);borde
