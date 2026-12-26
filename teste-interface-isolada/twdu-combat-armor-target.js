@@ -4,6 +4,7 @@
   if (window.__twduCombatArmorTargetInstalled) return;
   window.__twduCombatArmorTargetInstalled = true;
   const STALE = "[data-armor-protection], [data-armor-stale]";
+  const PANEL = "[data-armor-protection]";
   let lastSequence = 0, lastDataFingerprint = "", pendingNewResult = false;
   function sequenceOf(id) {
     if (typeof id !== "string") return null;
