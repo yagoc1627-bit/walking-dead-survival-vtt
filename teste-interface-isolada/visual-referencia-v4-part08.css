@@ -1,0 +1,64 @@
+
+body.twdu-player-ui .twdu-bottom-tabs button[aria-selected="true"]{border-color:#b82a31;background:#481a1e;color:#fff;box-shadow:inset 0 2px #e43a42}
+body.twdu-player-ui .twdu-bottom-tabs .tab-icon{color:#ed565d;font-size:17px;line-height:1}
+body.twdu-player-ui #survivorWorkspace{padding-bottom:calc(75px + env(safe-area-inset-bottom,0px))}
+
+/* Break the dossier into scrollable, touch-sized columns without dropping controls. */
+@media(max-width:880px){
+  body.twdu-player-ui .topbar{grid-template-columns:minmax(0,1fr);gap:9px;padding:11px 15px}
+  body.twdu-player-ui .tools{justify-content:flex-start}
+  body.twdu-player-ui .tools .save-state{text-align:left}
+  body.twdu-player-ui #survivorWorkspace .identity{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  body.twdu-player-ui #survivorWorkspace .identity-title.twdu-identity-row{display:grid;grid-template-columns:100px minmax(0,1fr);grid-column:1;grid-row:1;align-items:center;gap:12px}
+  body.twdu-player-ui #survivorWorkspace .pc-portrait{grid-column:auto;grid-row:auto;width:100px;height:112px}
+  body.twdu-player-ui #survivorWorkspace .identity-copy{grid-column:auto;grid-row:auto}
+  body.twdu-player-ui #survivorWorkspace .identity-fields.twdu-identity-details{grid-column:1;grid-row:2}
+  body.twdu-player-ui #survivorWorkspace .ability-grid#abilities{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.twdu-player-ui #survivorWorkspace .columns{grid-template-columns:minmax(0,1fr)}
+  body.twdu-player-ui #survivorWorkspace .side-col{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.twdu-player-ui #survivorWorkspace .side-col>.panel{margin:0}
+  body.twdu-player-ui #survivorWorkspace .side-col>.quickref{grid-column:1/-1}
+}
+@media(max-width:520px){
+  body.twdu-player-ui .topbar{gap:8px;padding:10px 11px}
+  body.twdu-player-ui .brand .mark{flex-basis:34px;width:34px;height:34px}
+  body.twdu-player-ui .brand small{font-size:8px}
+  body.twdu-player-ui .brand h1{font-size:19px}
+  body.twdu-player-ui .tools{justify-content:flex-start;gap:5px}
+  body.twdu-player-ui .tools>.button{min-height:36px;padding:7px 8px;font-size:10px}
+  body.twdu-player-ui .tools .save-state{flex:1 1 100%;text-align:left}
+  body.twdu-player-ui .twdu-game-mode-toggle{flex:1 1 100%}
+  body.twdu-player-ui main{margin-top:10px;padding:0 9px}
+  body.twdu-player-ui #survivorWorkspace{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  body.twdu-player-ui #survivorWorkspace .panel,body.twdu-player-ui #survivorWorkspace .identity{margin-bottom:8px;padding:10px;border-radius:4px}
+  body.twdu-player-ui #survivorWorkspace .identity-title.twdu-identity-row{grid-template-columns:74px minmax(0,1fr);gap:9px}
+  body.twdu-player-ui #survivorWorkspace .pc-portrait{width:74px;height:82px}
+  body.twdu-player-ui #survivorWorkspace .identity-copy .twdu-name-field input{min-height:36px;font-size:20px}
+  body.twdu-player-ui #survivorWorkspace .identity-copy p{font-size:10px}
+  body.twdu-player-ui #survivorWorkspace .identity-fields.twdu-identity-details{grid-template-columns:minmax(0,1fr);gap:7px}
+  body.twdu-player-ui #survivorWorkspace .identity-fields.twdu-identity-details>.wide{grid-column:auto}
+  body.twdu-player-ui #survivorWorkspace .section-head{align-items:flex-start;gap:8px}
+  body.twdu-player-ui #survivorWorkspace .section-head>.button{max-width:100%;min-height:36px;padding:6px 8px;font-size:10px}
+  body.twdu-player-ui #survivorWorkspace .ability-grid#abilities{gap:6px}
+  body.twdu-player-ui #survivorWorkspace .attribute-head{padding:7px}
+  body.twdu-player-ui #survivorWorkspace .skill-list{padding-inline:5px}
+  body.twdu-player-ui #survivorWorkspace .skill-row{grid-template-columns:minmax(0,1fr) 34px;gap:3px}
+  body.twdu-player-ui #survivorWorkspace .skill-row .roll-name{font-size:9px}
+  body.twdu-player-ui #survivorWorkspace .skill-row input{width:34px}
+  body.twdu-player-ui #survivorWorkspace .resource-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+  body.twdu-player-ui #survivorWorkspace .resource{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:6px;padding:8px}
+  body.twdu-player-ui #survivorWorkspace .resource>span:first-child{font-size:9px}
+  body.twdu-player-ui #survivorWorkspace .resource small,body.twdu-player-ui #survivorWorkspace .resource .twdu-status-meter{grid-column:1/-1}
+  body.twdu-player-ui #survivorWorkspace .resource .stepper{grid-template-columns:32px minmax(0,1fr) 32px}
+  body.twdu-player-ui #survivorWorkspace .roll-options{grid-template-columns:1fr}
+  body.twdu-player-ui #survivorWorkspace .entry{grid-template-columns:minmax(0,1fr) auto;gap:7px}
+  body.twdu-player-ui #survivorWorkspace .entry-icon,body.twdu-player-ui #survivorWorkspace .item-type{grid-column:1/-1}
+  body.twdu-player-ui #survivorWorkspace .entry-main{grid-column:1;grid-row:2}
+  body.twdu-player-ui #survivorWorkspace .entry-actions{grid-column:2;grid-row:2}
+  body.twdu-player-ui #survivorWorkspace .side-col{grid-template-columns:minmax(0,1fr)}
+  body.twdu-player-ui #survivorWorkspace .side-col>.quickref{grid-column:auto}
+  body.twdu-player-ui #survivorWorkspace .sheet-tabs .tab-button{min-height:36px;padding:6px 8px;font-size:9px}
+  body.twdu-player-ui .twdu-bottom-tabs{gap:3px;padding:6px max(7px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+  body.twdu-player-ui .twdu-bottom-tabs button{min-height:45px;padding:5px 3px;gap:4px;font-size:9px}
+  body.twdu-player-ui .twdu-bottom-tabs .tab-icon{font-size:15px}
+}
