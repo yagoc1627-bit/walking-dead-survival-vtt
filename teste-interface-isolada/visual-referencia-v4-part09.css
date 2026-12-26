@@ -1,0 +1,14 @@
+
+@media(max-width:380px){
+  body.twdu-player-ui #survivorWorkspace .ability-grid#abilities{grid-template-columns:minmax(0,1fr)}
+  body.twdu-player-ui #survivorWorkspace .bio-columns{grid-template-columns:minmax(0,1fr)}
+  body.twdu-player-ui #survivorWorkspace .entry{grid-template-columns:minmax(0,1fr)}
+  body.twdu-player-ui #survivorWorkspace .entry-main,body.twdu-player-ui #survivorWorkspace .entry-actions{grid-column:1;grid-row:auto;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:no-preference){body.twdu-player-ui #survivorWorkspace .button,body.twdu-player-ui #survivorWorkspace .icon-button,body.twdu-player-ui .twdu-bottom-tabs button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}}
+
+/* Series title, styled as a heading rather than a nonfunctional control. */
+body.twdu-player-ui .brand h1{font-size:12px;line-height:1.15;color:#c9c5c1}
+body.twdu-player-ui .brand h1::before{content:"THE WALKING DEAD";display:block;color:#f3f0ec;font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-size:26px;font-weight:900;line-height:1;letter-spacing:.025em;white-space:nowrap}
+body.twdu-player-ui .brand h1::after{content:"UNIVERSE RPG";display:block;color:#c02d34;font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-size:13px;line-height:1.1;letter-spacing:.13em}
+@media(max-width:520px){body.twdu-player-ui .brand h1::before{font-size:21px}body.twdu-player-ui .brand h1::after{font-size:11px}}
