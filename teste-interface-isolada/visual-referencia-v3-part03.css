@@ -1,6 +1,4 @@
-ui #survivorWorkspace .twdu-attr-stepper button:hover,
-body.twdu-player-ui #survivorWorkspace .resource .stepper button:hover{border-color:#e1484e;background:#762127}
-body.twdu-player-ui #survivorWorkspace .resource{border-color:#414245;border-radius:4px;background:#1a1b1d;color:#e6e2df}
+
 body.twdu-player-ui #survivorWorkspace .resource>span:first-child{color:#e0ddda}
 body.twdu-player-ui #survivorWorkspace .resource.health{border-color:#675044;background:#211c1b}
 body.twdu-player-ui #survivorWorkspace .resource.health>span:first-child{color:#d7c2b3}
@@ -36,4 +34,9 @@ body.twdu-player-ui #survivorWorkspace .group-title span,
 body.twdu-player-ui #survivorWorkspace .tab-count{border-radius:3px;background:#382124;color:#f1c7c8}
 body.twdu-player-ui #survivorWorkspace .equipped-badge{border-color:#8f3338;border-radius:3px;background:#31191b;color:#f1c6c7}
 body.twdu-player-ui #survivorWorkspace .stored-badge{border-radius:3px}
-body.twdu-player-ui #survivorWorkspace .capacity-line{border-color:#414245;border-radius:4px;backg
+body.twdu-player-ui #survivorWorkspace .capacity-line{border-color:#414245;border-radius:4px;background:#1a1b1d;color:#c2bfbc}
+body.twdu-player-ui #survivorWorkspace .capacity-line strong{color:#f0e7e4}
+body.twdu-player-ui #survivorWorkspace .sheet-tabs{border-bottom-color:#38393b}
+body.twdu-player-ui .twdu-bottom-tabs{border-top-color:#38393b;background:rgba(12,13,14,.98);box-shadow:0 -4px 16px #0008}
+body.twdu-player-ui .twdu-bottom-tabs button{border-radius:4px;color:#c3c0bd}
+body.twdu-player-ui .twdu-bottom-tabs button[aria-selected="true"]{border-color:#b82a31;background:#481a1e;color:#fff;box-shadow:inset 0 2px #e43a42}
