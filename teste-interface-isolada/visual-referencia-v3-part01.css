@@ -43,4 +43,4 @@ body.twdu-player-ui #survivorWorkspace .identity-copy p{font-size:11px;color:#b9
 body.twdu-player-ui #survivorWorkspace .identity-fields{grid-column:3;grid-row:1 / span 2;align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
 body.twdu-player-ui #survivorWorkspace .identity-fields label{font-size:10px;color:#d0cecb}
 body.twdu-player-ui #survivorWorkspace .identity-fields input,
-body.twdu-
+body.twdu-player-ui #survivorWorkspace .identity-fields textarea{min-height:34px;padding:7px 9px;border-radius:4px;background:#0e0f10;border-color:#464649}
