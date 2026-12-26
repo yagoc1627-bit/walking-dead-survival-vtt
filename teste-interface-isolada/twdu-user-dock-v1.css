@@ -1,0 +1,3 @@
+/* Navegação fica logo após o conteúdo curto e acompanha o rodapé da tela durante a rolagem. */
+body.twdu-player-ui .twdu-bottom-tabs.twdu-user-layout-tabs { position: sticky; bottom: 0; }
+body.twdu-player-ui #survivorWorkspace.twdu-user-layout { padding-bottom: 0; }
