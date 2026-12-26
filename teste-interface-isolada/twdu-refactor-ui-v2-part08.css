@@ -1,0 +1,44 @@
+ace .section-head{border-bottom-color:#293a3a}
+body.twdu-player-ui #survivorWorkspace h2{color:#ecf2ee;letter-spacing:-.02em}
+body.twdu-player-ui #survivorWorkspace .eyebrow,
+body.twdu-player-ui #survivorWorkspace .section-head .eyebrow{color:#82c0b5;letter-spacing:.15em}
+body.twdu-player-ui #survivorWorkspace label{color:#c1cfca;font-size:11px;letter-spacing:.025em}
+body.twdu-player-ui #survivorWorkspace input,
+body.twdu-player-ui #survivorWorkspace select,
+body.twdu-player-ui #survivorWorkspace textarea{
+  border-color:#3b5655;border-radius:7px;background:#0c1516;color:#eef3ef;
+  box-shadow:inset 0 1px 2px #0003;
+}
+body.twdu-player-ui #survivorWorkspace input::placeholder,
+body.twdu-player-ui #survivorWorkspace textarea::placeholder{color:#91a39d}
+body.twdu-player-ui #survivorWorkspace input:disabled,
+body.twdu-player-ui #survivorWorkspace select:disabled,
+body.twdu-player-ui #survivorWorkspace textarea:disabled{opacity:1;background:#142021;color:#d2ded8;border-color:#405451}
+body.twdu-player-ui #survivorWorkspace .identity-copy h2{font-size:clamp(21px,2.6vw,29px)}
+body.twdu-player-ui #survivorWorkspace .identity-copy p{color:#b0bfba;font-size:13px}
+body.twdu-player-ui #survivorWorkspace .pc-portrait{border-color:#436a66;border-radius:8px;background:#162626;box-shadow:none}
+body.twdu-player-ui #survivorWorkspace #pcPortraitImage:not([src]){display:none!important}
+body.twdu-player-ui #survivorWorkspace .portrait-empty{color:#9fc7bb;font-size:10px;letter-spacing:.13em}
+body.twdu-player-ui #survivorWorkspace .portrait-picker,
+body.twdu-player-ui #survivorWorkspace .portrait-remove{border-color:#456662;border-radius:5px;background:#101a1aeF;color:#e3eee8;font-size:10px}
+body.twdu-player-ui #survivorWorkspace .identity-fields input,
+body.twdu-player-ui #survivorWorkspace .identity-fields textarea{min-height:40px;padding:9px 11px}
+body.twdu-player-ui #survivorWorkspace .ability-grid#abilities{background:transparent!important;gap:9px}
+body.twdu-player-ui #survivorWorkspace .attribute-card{
+  display:grid!important;grid-template-rows:auto 1fr;min-width:0;border:1px solid #354d4d;
+  border-radius:8px;background:#121e1f;box-shadow:none;
+}
+body.twdu-player-ui #survivorWorkspace .attribute-head{padding:11px 10px 9px;border-bottom:1px solid #304444;background:#162526}
+body.twdu-player-ui #survivorWorkspace .attribute-head .roll-name{min-height:30px;padding:3px 5px;color:#a9d9ce;font-size:12px;letter-spacing:.11em}
+body.twdu-player-ui #survivorWorkspace .attribute-head .score{color:#afc0ba;font-size:10px}
+body.twdu-player-ui #survivorWorkspace .attribute-head .score input[name^="attributes."]{background:#102122!important;color:#d0eee4!important;border-color:#477975!important}
+body.twdu-player-ui #survivorWorkspace .skill-list{padding:5px 10px 7px;background:#111b1c}
+body.twdu-player-ui #survivorWorkspace .skill-row{grid-template-columns:minmax(0,1fr) 38px;gap:7px;min-height:36px;border-bottom-color:#2b3c3d}
+body.twdu-player-ui #survivorWorkspace .skill-row .roll-name{min-height:32px;padding:5px 6px;border:1px solid transparent;border-radius:5px;color:#d1ddd7;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+body.twdu-player-ui #survivorWorkspace .skill-row .roll-name:hover{border-color:#3e6864;background:#182c2b;color:#c7ebe0}
+body.twdu-player-ui #survivorWorkspace .skill-row .roll-name:focus-visible{outline:2px solid #6bb2a7;outline-offset:1px}
+body.twdu-player-ui #survivorWorkspace .skill-row input{width:38px;height:32px;border:1px solid #536b64!important;border-radius:6px!important;background:#172321!important;color:#edf3ef!important;font-size:14px;font-weight:800;opacity:1}
+body.twdu-player-ui #survivorWorkspace .twdu-attr-stepper button,
+body.twdu-player-ui #survivorWorkspace .resource .stepper button{min-width:34px;min-height:34px;border-color:#4d7772;border-radius:7px;background:#17302e;color:#d0ece2}
+body.twdu-player-ui #survivorWorkspace .resource-grid{gap:8px}
+body.twdu-player-ui #survivorWorkspace .resour
