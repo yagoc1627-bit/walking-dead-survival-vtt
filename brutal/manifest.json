@@ -1,0 +1,12 @@
+{
+  "name": "Brutal: a mesa",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "action": {
+    "title": "Brutal",
+    "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/brutal/icon.svg",
+    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/brutal/index.html",
+    "width": 320,
+    "height": 220
+  }
+}
