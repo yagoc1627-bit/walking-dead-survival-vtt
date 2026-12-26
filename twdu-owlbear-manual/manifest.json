@@ -1,0 +1,16 @@
+{
+  "name": "TWDU — Ficha Manual Experimental",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "author": "Projeto comunitário independente TWDU",
+  "description": "VERSÃO EXPERIMENTAL para testes; ficha manual independente, metadados e armazenamento próprios, sem migração automática.",
+  "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/twdu-owlbear-manual/icon.svg",
+  "homepage_url": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/twdu-owlbear-manual/",
+  "action": {
+    "title": "Ficha Manual TWDU",
+    "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/twdu-owlbear-manual/icon.svg",
+    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/twdu-owlbear-manual/index.html",
+    "width": 720,
+    "height": 760
+  }
+}
