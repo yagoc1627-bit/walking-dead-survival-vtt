@@ -1,11 +1,26 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151817"><title>TWDU — Ficha Manual Experimental</title><style>body{margin:0;background:#151817;color:#e6e9e5;font:16px system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}.wait{max-width:32rem;padding:2rem;text-align:center}.wait p{color:#b7c0ba}.error{color:#ffb3a8}</style></head><body><main class="wait" role="status"><h1>Ficha Manual TWDU</h1><p>Carregando a versão experimental…</p></main><script>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151817"><title>The Walking Dead Universal</title><style>body{margin:0;background:#151817;color:#e6e9e5;font:16px system-ui,sans-serif;display:grid;min-height:100vh;place-items:center}.wait{max-width:32rem;padding:2rem;text-align:center}.wait p{color:#b7c0ba}.error{color:#ffb3a8}</style></head><body><main class="wait" role="status"><h1>The Walking Dead Universal</h1><p>Carregando…</p></main><script>
 (async()=>{
-const count=179, expectedBytes=240631, expectedSha="aaf5f3da6c68fb4d0a70ff80d1334aa24cc1333ef99a2c0f5504e90327829245";
+const count=179, expectedBytes=240631, expectedSha="89f9802a18291ce364ae85caedf34f680f6a43e1c883d9da20f8b51dfbff1423";
+const themeBytes=7622, themeSha="b862446db23c6a50ad0a7a65d9ccc5fb37d54de599463336ffe74bc207d6d838";
 try{
-const texts=await Promise.all(Array.from({length:count},async(_,i)=>{const id=String(i+1).padStart(4,"0");const r=await fetch(`./index.part-${id}.txt`,{cache:"no-store"});if(!r.ok)throw new Error(`Parte ${id}: HTTP ${r.status}`);return (await r.text()).trim();}));
+const [texts,themeResponse]=await Promise.all([Promise.all(Array.from({length:count},async(_,i)=>{const id=String(i+1).padStart(4,"0");const r=await fetch(`./index.part-${id}.txt`,{cache:"no-store"});if(!r.ok)throw new Error(`Parte ${id}: HTTP ${r.status}`);return (await r.text()).trim();})),fetch("./npc-theme.css",{cache:"no-store"})]);
+if(!themeResponse.ok)throw new Error(`Tema: HTTP ${themeResponse.status}`);
+const theme=await themeResponse.text(), themeBuffer=new TextEncoder().encode(theme);
+if(themeBuffer.length!==themeBytes)throw new Error("Tamanho do tema não confere.");
+const themeDigest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",themeBuffer)),b=>b.toString(16).padStart(2,"0")).join("");
+if(themeDigest!==themeSha)throw new Error("Integridade do tema não confere.");
 const binary=atob(texts.join(""));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));if(bytes.length!==expectedBytes)throw new Error("Tamanho do conteúdo não confere.");
 const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");if(digest!==expectedSha)throw new Error("Integridade do conteúdo não confere.");
-const html=new TextDecoder("utf-8").decode(bytes);document.open();document.write(html);document.close();
-}catch(error){document.querySelector(".wait").innerHTML=`<h1>Ficha indisponível</h1><p class="error">Não foi possível carregar ou validar todas as partes. ${String(error.message||error)}</p>`;console.error("TWDU manual bootstrap:",error);}
+let html=new TextDecoder("utf-8").decode(bytes);
+const titleOld="<title>TWDU — Ficha Manual Separada</title>", descOld='name="description" content="Ficha manual independente para The Walking Dead Universe RPG no Owlbear Rodeo."';
+if(!html.includes(titleOld)||!html.includes(descOld))throw new Error("Textos de apresentação não reconhecidos.");
+html=html.replace(titleOld,"<title>The Walking Dead Universal</title>").replace(descOld,'name="description" content="Ficha de the walking dead feita por fã"');
+const marker=html.indexOf("manualBuildNotice"), asideStart=html.lastIndexOf("<aside",marker), asideEnd=html.indexOf("</aside>",marker);
+if(marker<0||asideStart<0||asideEnd<0)throw new Error("Aviso de apresentação não encontrado.");
+html=html.slice(0,asideStart)+html.slice(asideEnd+8);
+if(!html.includes("</style>"))throw new Error("Bloco de estilos não encontrado.");
+html=html.replace("</style>","</style><style id=\"npcTheme\">"+theme+"</style>");
+document.open();document.write(html);document.close();
+}catch(error){const root=document.querySelector(".wait");root.replaceChildren(Object.assign(document.createElement("h1"),{textContent:"A ficha não pôde ser carregada"}),Object.assign(document.createElement("p"),{className:"error",textContent:String(error.message||error)}));console.error("TWDU bootstrap:",error);}
 })();
 </script></body></html>
