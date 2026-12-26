@@ -1,0 +1,25 @@
+/* Namespaced styling for the received-damage self workflow. */
+.twdu-received-damage-open{display:block;width:100%;margin-top:8px;padding:8px 10px;border:1px solid #8cc6bb;border-radius:10px;background:#1a2926;color:#e9f2e9;font:700 12px/1.2 inherit;cursor:pointer}
+.twdu-received-damage-open:hover{background:#243934}
+.twdu-received-damage-dialog{width:min(92vw,480px);max-height:min(88vh,760px);padding:0;border:1px solid #637a70;border-radius:18px;background:#151b19;color:#ece9dc;box-shadow:0 24px 80px #000b}
+.twdu-received-damage-dialog::backdrop{background:#060908c9;backdrop-filter:blur(3px)}
+.twdu-rd-card{display:grid;gap:12px;padding:clamp(18px,5vw,28px);max-height:inherit;overflow:auto;font:14px/1.45 system-ui,sans-serif}
+.twdu-rd-eyebrow{margin:0;color:#a6c9b9;font-size:10px;font-weight:800;letter-spacing:.14em}
+.twdu-rd-card h2,.twdu-rd-card h3,.twdu-rd-card p{margin:0}
+.twdu-rd-card h2{font-size:clamp(21px,6vw,28px);line-height:1.15}
+.twdu-rd-intro,.twdu-rd-hint{color:#bdc5bd}
+.twdu-rd-card label{display:grid;gap:6px;font-weight:700}
+.twdu-rd-card input{box-sizing:border-box;width:100%;min-height:44px;padding:9px 11px;border:1px solid #596b61;border-radius:9px;background:#0e1311;color:#f4f2e9;font:inherit}
+.twdu-rd-card input:focus-visible,.twdu-rd-card button:focus-visible{outline:3px solid #8cc6bb;outline-offset:2px}
+.twdu-rd-hint{font-size:12px}
+.twdu-rd-card button{min-height:42px;padding:9px 12px;border:1px solid #62776b;border-radius:9px;background:#25322c;color:#f2f1e8;font:700 13px/1.25 system-ui,sans-serif;cursor:pointer}
+.twdu-rd-card button:hover:not(:disabled){background:#31443a}
+.twdu-rd-card button:disabled{opacity:.52;cursor:not-allowed}
+.twdu-rd-result{display:grid;gap:8px;padding:13px;border:1px solid #536d60;border-radius:12px;background:#1a2420}
+.twdu-rd-result h3{font-size:14px}
+.twdu-rd-rolls,.twdu-rd-math,.twdu-rd-health{overflow-wrap:anywhere}
+.twdu-rd-critical{padding:10px;border-left:3px solid #d7a65f;background:#30271b;color:#ffe5b5;font-weight:700}
+.twdu-rd-error{padding:9px;border-radius:8px;background:#3a2220;color:#ffd3cb}
+.twdu-rd-actions{display:grid;grid-template-columns:minmax(90px,.7fr) minmax(0,1.5fr);gap:9px;align-items:stretch}
+.twdu-rd-apply{border-color:#779f89!important;background:#2e4a3a!important}
+@media(max-width:380px){.twdu-rd-actions{grid-template-columns:1fr}.twdu-rd-card{gap:10px}}
