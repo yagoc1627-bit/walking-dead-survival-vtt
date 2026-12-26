@@ -4,7 +4,7 @@ const count=179, expectedBytes=240631, expectedSha="89f9802a18291ce364ae85caedf3
 try{
 const texts=await Promise.all(Array.from({length:count},async(_,i)=>{const id=String(i+1).padStart(4,"0");const r=await fetch(`./index.part-${id}.txt`,{cache:"no-store"});if(!r.ok)throw new Error(`Parte ${id}: HTTP ${r.status}`);return (await r.text()).trim();}));
 const binary=atob(texts.join(""));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));if(bytes.length!==expectedBytes)throw new Error("Tamanho do conteúdo não confere.");
-const digest=Array.from(new Uint8Array(await crypto.subtle.digest("89f9802a18291ce364ae85caedf34f680f6a43e1c883d9da20f8b51dfbff1423-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");if(digest!==expectedSha)throw new Error("Integridade do conteúdo não confere.");
+const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");if(digest!==expectedSha)throw new Error("Integridade do conteúdo não confere.");
 const html=new TextDecoder("utf-8").decode(bytes);document.open();document.write(html);document.close();
 }catch(error){document.querySelector(".wait").innerHTML=`<h1>Ficha indisponível</h1><p class="error">Não foi possível carregar ou validar todas as partes. ${String(error.message||error)}</p>`;console.error("TWDU manual bootstrap:",error);}
 })();
