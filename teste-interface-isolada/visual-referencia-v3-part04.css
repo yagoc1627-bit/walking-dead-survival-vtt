@@ -1,9 +1,4 @@
-round:#1a1b1d;color:#c2bfbc}
-body.twdu-player-ui #survivorWorkspace .capacity-line strong{color:#f0e7e4}
-body.twdu-player-ui #survivorWorkspace .sheet-tabs{border-bottom-color:#38393b}
-body.twdu-player-ui .twdu-bottom-tabs{border-top-color:#38393b;background:rgba(12,13,14,.98);box-shadow:0 -4px 16px #0008}
-body.twdu-player-ui .twdu-bottom-tabs button{border-radius:4px;color:#c3c0bd}
-body.twdu-player-ui .twdu-bottom-tabs button[aria-selected="true"]{border-color:#b82a31;background:#481a1e;color:#fff;box-shadow:inset 0 2px #e43a42}
+
 body.twdu-player-ui .twdu-bottom-tabs .tab-icon{color:#ed565d}
 body.twdu-player-ui .twdu-game-mode-toggle{border-color:#573639;background:#1b1718;color:#e5dedc}
 body.twdu-player-ui #survivorWorkspace .twdu-inventory-search{border-color:#4b4142;border-radius:4px;background:#101112}
@@ -33,3 +28,10 @@ body.twdu-player-ui .twdu-roll-banner.is-critical{border-color:#e0444a;backgroun
 @media(max-width:360px){
   body.twdu-player-ui #survivorWorkspace .identity-copy p{font-size:10px}
 }
+
+body.twdu-player-ui #survivorWorkspace .identity{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)!important;align-items:center}
+body.twdu-player-ui #survivorWorkspace .identity-title{display:grid!important;grid-template-columns:126px minmax(0,1fr)!important;grid-column:1!important;grid-row:1!important;align-items:center;gap:12px}
+body.twdu-player-ui #survivorWorkspace .pc-portrait,body.twdu-player-ui #survivorWorkspace .identity-copy{grid-column:auto!important;grid-row:auto!important;min-width:0}
+body.twdu-player-ui #survivorWorkspace .identity-fields{grid-column:2!important;grid-row:1!important}
+@media(max-width:880px){body.twdu-player-ui #survivorWorkspace .identity{grid-template-columns:minmax(0,1fr)!important}body.twdu-player-ui #survivorWorkspace .identity-title{grid-template-columns:100px minmax(0,1fr)!important;grid-column:1!important;grid-row:1!important}body.twdu-player-ui #survivorWorkspace .identity-fields{grid-column:1!important;grid-row:2!important}}
+@media(max-width:520px){body.twdu-player-ui #survivorWorkspace .identity-title{grid-template-columns:74px minmax(0,1fr)!important}}
