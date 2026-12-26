@@ -1,0 +1,16 @@
+/* Prévia isolada: Perícias continuam abertas na ficha principal; só sai a aba redundante. */
+body.twdu-player-ui .twdu-bottom-tabs.twdu-user-layout-tabs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+body.twdu-player-ui.twdu-view-character #survivorWorkspace.twdu-user-layout .ability-panel .skill-list {
+  display: grid !important;
+}
+
+/* Oculta apenas visualmente a coluna fixa antiga; seus nós e IDs seguem intactos
+   para listeners/rolagens e para a integração do modal separado. */
+body.twdu-player-ui.twdu-roll-dialog-enabled #survivorWorkspace.twdu-user-layout .side-col {
+  display: none !important;
+}
+body.twdu-player-ui.twdu-roll-dialog-enabled #survivorWorkspace.twdu-user-layout .columns {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
