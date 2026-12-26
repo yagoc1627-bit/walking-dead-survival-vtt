@@ -1,4 +1,4 @@
-player-ui #survivorWorkspace .identity-fields textarea{min-height:34px;padding:7px 9px;border-radius:4px;background:#0e0f10;border-color:#464649}
+
 body.twdu-player-ui #survivorWorkspace .identity-fields textarea{min-height:40px}
 body.twdu-player-ui #survivorWorkspace .section-head{border-bottom-color:#343436}
 body.twdu-player-ui #survivorWorkspace h2{font-size:clamp(15px,1.6vw,19px);letter-spacing:0}
@@ -36,4 +36,6 @@ body.twdu-player-ui #survivorWorkspace .skill-row .roll-name:hover{border-color:
 body.twdu-player-ui #survivorWorkspace .skill-row input{border-color:#49494c!important;border-radius:4px!important;background:#222325!important;color:#f4f1ef!important}
 body.twdu-player-ui #survivorWorkspace .twdu-attr-stepper button,
 body.twdu-player-ui #survivorWorkspace .resource .stepper button{border-color:#8d3439;border-radius:4px;background:#35191c;color:#ffdfe0}
-body.twdu-player-
+body.twdu-player-ui #survivorWorkspace .twdu-attr-stepper button:hover,
+body.twdu-player-ui #survivorWorkspace .resource .stepper button:hover{border-color:#e1484e;background:#762127}
+body.twdu-player-ui #survivorWorkspace .resource{border-color:#414245;border-radius:4px;background:#1a1b1d;color:#e6e2df}
