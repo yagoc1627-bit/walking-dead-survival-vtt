@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:12px;background:#1d1a2b;color:#f1ecff;font:15px "Alegreya Sans",sans-serif}
+h2{font-size:15px;margin:14px 0 8px}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.o{aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(var(--a),var(--b),var(--a));-webkit-mask:radial-gradient(circle,#0000 52%,#000 54%);mask:radial-gradient(circle,#0000 52%,#000 54%);animation:r 3s linear infinite}
+.e1{background:repeating-conic-gradient(var(--a) 0 20deg,var(--b) 30deg,var(--a) 40deg)}
+.e2{background:repeating-conic-gradient(var(--b) 0 14deg,#0000 14deg 24deg)}
+.e3{background:conic-gradient(#0000,var(--a),var(--b),#0000 34%,var(--a),var(--b),#0000 67%,var(--a),var(--b))}
+@keyframes r{to{transform:rotate(1turn)}}
+.a{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+button.b{background:#322c4a;color:inherit;border:1px solid #5b5180;border-radius:6px;padding:9px;font:inherit;cursor:pointer}
+input{width:100%}
+@media(prefers-reduced-motion:reduce){.o{animation:none}}
+</style></head><body>
+<div id="aviso" role="status">Selecione um token e toque numa borda.</div>
+<label>Velocidade<input id="vel" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+<div id="bordas"></div>
+<h2>Animar personagem</h2><div class="a" id="anim"></div>
+<p><button class="b" id="tirar" style="width:100%">Remover borda</button></p>
+<script type="module" src="./painel.js"></script></body></html>
