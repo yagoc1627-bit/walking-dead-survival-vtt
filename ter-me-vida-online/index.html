@@ -1,22 +1,36 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:12px;background:#1d1a2b;color:#f1ecff;font:15px "Alegreya Sans",sans-serif}
-h2{font-size:15px;margin:14px 0 8px}
-.g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.o{aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background:conic-gradient(var(--a),var(--b),var(--a));-webkit-mask:radial-gradient(circle,#0000 52%,#000 54%);mask:radial-gradient(circle,#0000 52%,#000 54%);animation:r 3s linear infinite}
-.e1{background:repeating-conic-gradient(var(--a) 0 20deg,var(--b) 30deg,var(--a) 40deg)}
-.e2{background:repeating-conic-gradient(var(--b) 0 14deg,#0000 14deg 24deg)}
-.e3{background:conic-gradient(#0000,var(--a),var(--b),#0000 34%,var(--a),var(--b),#0000 67%,var(--a),var(--b))}
-@keyframes r{to{transform:rotate(1turn)}}
-.a{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-button.b{background:#322c4a;color:inherit;border:1px solid #5b5180;border-radius:6px;padding:9px;font:inherit;cursor:pointer}
-input{width:100%}
-@media(prefers-reduced-motion:reduce){.o{animation:none}}
+body{margin:0;padding:12px;background:#17211c;color:#eef5e9;font:14px Georgia,serif}
+canvas{display:block;width:220px;height:220px;margin:8px auto}
+h2{font-size:16px;margin:16px 0 8px}
+.a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button,select,input{font:inherit;color:inherit}
+button,select{background:#26362d;border:1px solid #587563;border-radius:6px;padding:8px;cursor:pointer}
+select,.w{width:100%;box-sizing:border-box;margin-top:6px}
+#aviso{position:sticky;top:0;background:#3b2f14;padding:8px;border-radius:6px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:300px;overflow:auto;margin-top:8px}
+.gal button{padding:4px;font-size:12px}.gal canvas{width:100%;height:auto;margin:0}
+.cores{display:flex;justify-content:center;gap:10px}.cores button{width:34px;height:34px;border-radius:50%}
+[aria-pressed="true"]{outline:3px solid #ffd76a}
 </style></head><body>
-<div id="aviso" role="status">Selecione um token e toque numa borda.</div>
-<label>Velocidade<input id="vel" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
-<div id="bordas"></div>
-<h2>Animar personagem</h2><div class="a" id="anim"></div>
-<p><button class="b" id="tirar" style="width:100%">Remover borda</button></p>
-<script type="module" src="./painel.js"></script></body></html>
+<div id="aviso" role="status">Envie uma imagem e escolha a borda.</div>
+<h2>Criar token</h2>
+<input id="arq" type="file" accept="image/*" class="w">
+<select id="tipo" hidden></select><select id="cor" hidden></select>
+<canvas id="cv" width="512" height="512"></canvas>
+<label>Zoom<input id="z" type="range" min="0.6" max="2.5" step="0.05" value="1" class="w"></label>
+<label>Mover para os lados<input id="x" type="range" min="-150" max="150" value="0" class="w"></label>
+<label>Mover para cima e baixo<input id="y" type="range" min="-150" max="150" value="0" class="w"></label>
+<div id="cores" class="cores"></div>
+<div id="galeria" class="gal"></div>
+<button id="baixar" class="w">Baixar o arquivo</button>
+<button id="salvar" class="w">Salvar na biblioteca</button>
+<h2>Animar token selecionado</h2>
+<select id="dir" aria-label="Direção">
+<option value="0">Direção: direita →</option><option value="180">Esquerda ←</option><option value="-90">Cima ↑</option><option value="90">Baixo ↓</option>
+<option value="-45">Cima e direita ↗</option><option value="-135">Cima e esquerda ↖</option><option value="45">Baixo e direita ↘</option><option value="135">Baixo e esquerda ↙</option></select>
+<select id="modo" aria-label="Duração"><option value="">Tocar uma vez</option><option value="1">Permanente (até parar)</option></select>
+<select id="ms" aria-label="Velocidade"><option value="2400">Lenta</option><option value="1600" selected>Normal</option><option value="900">Rápida</option></select>
+<div class="a" id="anim" style="margin-top:8px"></div>
+<button id="parar" class="w">Parar animação</button>
+<script type="module" src="./painel.js?v=4"></script></body></html>
