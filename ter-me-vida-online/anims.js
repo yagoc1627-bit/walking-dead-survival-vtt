@@ -1,0 +1,52 @@
+import OBR from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
+export { OBR };
+export const KEY = "ter-me-vida-online/anim";
+const s = Math.sin, c = Math.cos, PI = Math.PI;
+const suave = (x) => x * x * (3 - 2 * x);
+// trecho de p entre a e b, de 0 a 1
+const t = (p, a, b) => suave(Math.min(1, Math.max(0, (p - a) / (b - a))));
+// devolve [frente, lado, altura, giro, escalaX, escalaY]
+const k = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+const arco = (p, a, b) => s(k(p, a, b) * PI);
+const volta = (x) => 1 + 2.7*(x-1)**3 + 1.7*(x-1)**2; // passa um pouco e assenta
+const treme = (p, q) => s(p*q) * (1-p);
+export const ANIMS = {
+  "Investida": (p) => { const v = arco(p,0,.25), a = t(p,.25,.38), z = t(p,.58,1), imp = arco(p,.38,.6);
+    return [-.35*v + 1.3*a*(1-z), treme(p,80)*imp*.15, arco(p,.6,1)*.25, -10*v+12*a*(1-z), 1+.3*arco(p,.25,.4)-.2*imp, 1-.15*arco(p,.25,.4)+.2*imp]; },
+  "Golpe": (p) => { const a = t(p,0,.3), g = t(p,.3,.4), z = volta(k(p,.6,1));
+    return [(-.25*a + .85*g)*(1-z), -.3*arco(p,.2,.5), .2*arco(p,0,.4), (-45*a + 120*g)*(1-z), 1+.2*arco(p,.3,.45), 1+.2*arco(p,.3,.45)]; },
+  "Recuo (dano)": (p) => { const a = t(p,0,.1), z = volta(k(p,.4,1)); return [-.65*a*(1-z), treme(p,70)*.18, .3*arco(p,0,.35), -18*a*(1-z), 1-.2*arco(p,0,.2), 1+.15*arco(p,0,.2)]; },
+  "Esquiva": (p) => { const a = t(p,.05,.3), z = t(p,.6,.95); return [-.2*arco(p,0,1), a*(1-z), .15*arco(p,.05,.3), 24*(arco(p,.05,.35)-arco(p,.6,.95)), 1-.15*arco(p,.1,.3), 1+.1*arco(p,.1,.3)]; },
+  "Disparo": (p) => { const c1 = t(p,.3,.34), z = volta(k(p,.4,1)); return [-.35*c1*(1-z), treme(k(p,.32,1),50)*.05, 0, -10*c1*(1-z), 1-.12*arco(p,.3,.45), 1+.1*arco(p,.3,.45)]; },
+  "Salto": (p) => { const h = arco(p,.2,.75), prep = arco(p,0,.2), imp = arco(p,.75,.95); return [t(p,.2,.75)-t(p,.8,1), 0, h*1.1, 8*s(k(p,.2,.75)*PI*2), 1+.25*(prep+imp)-.12*h, 1-.25*(prep+imp)+.18*h]; },
+  "Caminhar": (p) => { const passo = Math.abs(s(p*PI*8)); return [.8*(t(p,0,.45)-t(p,.55,1)), 0, passo*.14, s(p*PI*8)*8, 1+.06*(1-passo), 1-.06*(1-passo)]; },
+  "Tremer": (p) => [s(p*PI*26)*.09*arco(p,0,1), c(p*PI*20)*.06*arco(p,0,1), 0, s(p*PI*22)*5*arco(p,0,1), 1, 1],
+  "Flutuar": (p) => [0, .08*s(p*PI*2), .35*(1-c(p*PI*2))/2, 6*s(p*PI*2), 1, 1],
+  "Respirar": (p) => { const r = (1-c(p*PI*4))/2; return [0,0,r*.03,0,1-.03*r,1+.07*r]; },
+  "Pulsar": (p) => { const e = 1 + .25*arco(p,0,.2) + .18*arco(p,.25,.45); return [0,0,0,0,e,e]; },
+  "Girar": (p) => { const e = 1+.15*arco(p,0,1); return [0,0,arco(p,0,1)*.3,360*t(p,0,1),e,e]; },
+  "Dançar": (p) => [0, s(p*PI*4)*.3, Math.abs(s(p*PI*8))*.18, s(p*PI*4)*24, 1+.08*s(p*PI*8), 1-.08*s(p*PI*8)],
+  "Orbitar": (p) => [s(p*PI*2)*.6, (1-c(p*PI*2))*.6, .1*Math.abs(s(p*PI*4)), 12*s(p*PI*2), 1, 1],
+  "Cair": (p) => { const q = k(p,0,.3)**2, z = t(p,.75,1), bate = arco(p,.3,.45); return [-.3*q*(1-z), 0, bate*.15, 90*q*(1-z), 1-.1*q*(1-z), 1-.1*q*(1-z)]; },
+  "Fúria": (p) => { const e = 1+.3*arco(p,0,1); return [s(p*90)*.05, c(p*70)*.04, 0, s(p*60)*4, e, e]; },
+  "Teleporte": (p) => { const some = t(p,0,.3)-t(p,.45,.75); return [1.2*(t(p,.35,.4)-t(p,.85,.95)), 0, 0, 360*some, Math.max(.05,1-some), 1+.5*arco(p,0,.3)]; },
+  "Comemorar": (p) => { const h = Math.abs(s(p*PI*3)); return [0,0,h*.5*(1-p*.4),360*t(p,.66,.98),1+.15*(1-h)*(1-p),1-.15*(1-h)*(1-p)]; },
+};
+
+export async function tocar(item, nome, graus, ms) {
+  const f = ANIMS[nome], dpi = await OBR.scene.grid.getDpi(), r = graus*PI/180;
+  const [atualizar, parar] = await OBR.interaction.startItemInteraction(item);
+  const aplicar = ([frente, lado, alto, giro, ex, ey]) => atualizar((d) => {
+    d.position = { x: item.position.x + (frente*c(r) - lado*s(r))*dpi, y: item.position.y + (frente*s(r) + lado*c(r) - alto)*dpi };
+    d.rotation = item.rotation + giro;
+    d.scale = { x: item.scale.x*ex, y: item.scale.y*ey };
+  });
+  const inicio = Date.now();
+  await new Promise((fim) => {
+    const id = setInterval(() => {
+      const p = Math.min(1, (Date.now()-inicio)/ms);
+      aplicar(p < 1 ? f(p) : [0,0,0,0,1,1]);
+      if (p === 1) { clearInterval(id); parar(); fim(); }
+    }, 33);
+  });
+}
