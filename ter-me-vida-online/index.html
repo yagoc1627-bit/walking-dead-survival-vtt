@@ -8,7 +8,7 @@ button,select,input{font:inherit;color:inherit}
 button,select{background:#26362d;border:1px solid #587563;border-radius:6px;padding:8px;cursor:pointer}
 select,.w{width:100%;box-sizing:border-box;margin-top:6px}
 #aviso{position:sticky;top:0;background:#3b2f14;padding:8px;border-radius:6px}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:300px;overflow:auto;margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
 .gal button{padding:4px;font-size:12px}.gal canvas{width:100%;height:auto;margin:0}
 .cores{display:flex;justify-content:center;gap:10px}.cores button{width:34px;height:34px;border-radius:50%}
 [aria-pressed="true"]{outline:3px solid #ffd76a}
@@ -21,7 +21,11 @@ select,.w{width:100%;box-sizing:border-box;margin-top:6px}
 <label>Zoom<input id="z" type="range" min="0.6" max="2.5" step="0.05" value="1" class="w"></label>
 <label>Mover para os lados<input id="x" type="range" min="-150" max="150" value="0" class="w"></label>
 <label>Mover para cima e baixo<input id="y" type="range" min="-150" max="150" value="0" class="w"></label>
-<div id="cores" class="cores"></div>
+<h2>Minhas bordas</h2>
+<label>Carregar outra moldura (PNG ou WebP com fundo transparente)<input id="nova" type="file" accept="image/png,image/webp" class="w"></label>
+<label>Abertura do centro<input id="furo" type="range" min="0" max="220" value="170" class="w"></label>
+<div id="minhas" class="gal"></div>
+<h2>72 bordas</h2>
 <div id="galeria" class="gal"></div>
 <button id="baixar" class="w">Baixar o arquivo</button>
 <button id="salvar" class="w">Salvar na biblioteca</button>
@@ -33,4 +37,4 @@ select,.w{width:100%;box-sizing:border-box;margin-top:6px}
 <select id="ms" aria-label="Velocidade"><option value="2400">Lenta</option><option value="1600" selected>Normal</option><option value="900">Rápida</option></select>
 <div class="a" id="anim" style="margin-top:8px"></div>
 <button id="parar" class="w">Parar animação</button>
-<script type="module" src="./painel.js?v=4"></script></body></html>
+<script type="module" src="./painel.js?v=6"></script></body></html>
