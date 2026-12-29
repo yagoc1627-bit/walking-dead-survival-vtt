@@ -1,3 +1,4 @@
+import { vivo, moldura } from "./vivo.js?v=6";
 const TAU = Math.PI*2, s = Math.sin, c = Math.cos;
 export const TIPOS = {
   "Oceano": [["#0a3d6b","#1f9fd6","#e6fbff"],["#06414a","#17b8a6","#eafffb"],["#141b52","#4a63e0","#dfe6ff"],["#2b3a42","#7b99a8","#fff"]],
@@ -92,7 +93,7 @@ export function desenhar(g, tipo, [a,b,d], p) {
     n(12, (x,i) => bola(g, 236, x+f/12, 2+3*Math.abs(s(f+i)), d));
   } else if (tipo === "Tempestade") {
     for (let k=0;k<3;k++) { g.beginPath();
-      for (let i=0;i<=60;i++) { const x=i/60*TAU; g.lineTo(...pt(205+k*9+s(i%60*12.9+k*5+Math.floor(p*18)*7.3)*16, x)); }
+      for (let i=0;i<=60;i++) { const x=i/60*TAU; g.lineTo(...pt(205+k*9+s(i%60*12.9+k*5+Math.floor(p*9)*7.3)*16, x)); }
       g.shadowColor=b; g.shadowBlur=16; g.lineWidth=4-k; g.strokeStyle=k?b:d; g.stroke(); }
     g.shadowBlur=0;
   } else if (tipo === "Abismo") {
@@ -120,12 +121,12 @@ export function desenhar(g, tipo, [a,b,d], p) {
     anel(g,190,14,b);
   }
 }
-export function quadro(g, img, tipo, cores, p, aj={z:1,x:0,y:0}) {
+export function quadro(g, img, tipo, cores, p, aj={z:1,x:0,y:0}, propria=null) {
   g.clearRect(0,0,512,512);
   if (img) {
     const k = Math.max(372/img.width, 372/img.height) * aj.z;
     g.save(); g.beginPath(); g.arc(256,256,186,0,TAU); g.clip();
     g.drawImage(img, 256-img.width*k/2+aj.x, 256-img.height*k/2+aj.y, img.width*k, img.height*k); g.restore();
   }
-  desenhar(g, tipo, cores, p);
+  vivo(g, p, propria ? moldura(propria, aj.furo) : (c) => desenhar(c, tipo, cores, p));
 }
