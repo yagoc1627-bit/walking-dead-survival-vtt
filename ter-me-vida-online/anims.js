@@ -41,12 +41,13 @@ export async function tocar(item, nome, graus, ms) {
     d.rotation = item.rotation + giro;
     d.scale = { x: item.scale.x*ex, y: item.scale.y*ey };
   });
-  const inicio = Date.now();
-  await new Promise((fim) => {
-    const id = setInterval(() => {
-      const p = Math.min(1, (Date.now()-inicio)/ms);
-      aplicar(p < 1 ? f(p) : [0,0,0,0,1,1]);
-      if (p === 1) { clearInterval(id); parar(); fim(); }
-    }, 33);
-  });
+  // cada quadro espera o anterior terminar, para não acumular atraso
+  const inicio = performance.now();
+  try {
+    for (let p = 0; p < 1; ) {
+      p = Math.min(1, (performance.now() - inicio) / ms);
+      await aplicar(p < 1 ? f(p) : [0,0,0,0,1,1]);
+      await new Promise((r) => setTimeout(r, 16));
+    }
+  } finally { parar(); }
 }

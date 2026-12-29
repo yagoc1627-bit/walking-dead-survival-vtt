@@ -1,4 +1,4 @@
-import { OBR, KEY, ANIMS, tocar } from "./anims.js?v=4";
+import { OBR, KEY, ANIMS, tocar } from "./anims.js?v=6";
 // só o mestre reproduz as animações permanentes, para não duplicar
 OBR.onReady(() => {
   const ocupados = new Set();
@@ -9,7 +9,14 @@ OBR.onReady(() => {
         const m = item.metadata[KEY];
         if (ocupados.has(item.id) || !ANIMS[m.nome]) continue;
         ocupados.add(item.id);
-        tocar(item, m.nome, m.graus, m.ms).finally(() => ocupados.delete(item.id));
+        (async () => {
+          // repete sem intervalo enquanto continuar marcado
+          for (let atual = item; atual?.metadata[KEY]; [atual] = await OBR.scene.items.getItems([item.id])) {
+            const v = atual.metadata[KEY];
+            if (!ANIMS[v.nome]) break;
+            await tocar(atual, v.nome, v.graus, v.ms);
+          }
+        })().catch(console.error).finally(() => ocupados.delete(item.id));
       }
     } catch (e) { console.error(e); }
   }, 250);

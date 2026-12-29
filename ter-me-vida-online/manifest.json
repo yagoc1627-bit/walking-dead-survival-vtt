@@ -1,14 +1,14 @@
 {
   "name": "Ter Me Vida Online",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "manifest_version": 1,
   "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/ter-me-vida-online/icon.svg",
   "action": {
     "title": "Ter Me Vida Online",
     "icon": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/ter-me-vida-online/icon.svg",
-    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/ter-me-vida-online/index-v5.html",
+    "popover": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/ter-me-vida-online/index.html",
     "width": 360,
     "height": 600
   },
-  "background_url": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/ter-me-vida-online/background-v5.html"
+  "background_url": "https://yagoc1627-bit.github.io/walking-dead-survival-vtt/ter-me-vida-online/background.html"
 }
