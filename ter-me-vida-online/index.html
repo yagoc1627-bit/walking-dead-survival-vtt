@@ -1,41 +1,32 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-body{margin:0;padding:12px;background:#17211c;color:#eef5e9;font:14px Georgia,serif}
-canvas{display:block;width:220px;height:220px;margin:8px auto}
-h2{font-size:16px;margin:16px 0 8px}
-.a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-button,select,input{font:inherit;color:inherit}
-button,select{background:#26362d;border:1px solid #587563;border-radius:6px;padding:8px;cursor:pointer}
-select,.w{width:100%;box-sizing:border-box;margin-top:6px}
-#aviso{position:sticky;top:0;background:#3b2f14;padding:8px;border-radius:6px}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.gal button{padding:4px;font-size:12px}.gal canvas{width:100%;height:auto;margin:0}
-.cores{display:flex;justify-content:center;gap:10px}.cores button{width:34px;height:34px;border-radius:50%}
-[aria-pressed="true"]{outline:3px solid #ffd76a}
+body{margin:0;padding:8px;background:#181522;color:#f3efff;font:13px system-ui,sans-serif;text-align:center}
+button,select{font:inherit;color:inherit;background:#2c2742;border:1px solid #5d5488;border-radius:8px;padding:7px;cursor:pointer}
+[aria-pressed="true"]{background:#8a5cf6;border-color:#fff}
+#roda{position:relative;width:224px;height:224px;margin:8px auto}
+#roda button{position:absolute;width:52px;height:52px;border-radius:50%;padding:0;font-size:9.5px;transform:translate(-50%,-50%);overflow:hidden}
+#roda #tocar{left:50%;top:50%;width:74px;height:74px;font-size:14px;background:#d9468f}
+.l{display:flex;gap:4px;margin-top:6px}.l>*{flex:1;min-width:0}
+input{font:inherit;color:inherit;background:#2c2742;border:1px solid #5d5488;border-radius:8px;padding:7px}
 </style></head><body>
-<div id="aviso" role="status">Envie uma imagem e escolha a borda.</div>
-<h2>Criar token</h2>
-<input id="arq" type="file" accept="image/*" class="w">
-<select id="tipo" hidden></select><select id="cor" hidden></select>
-<canvas id="cv" width="512" height="512"></canvas>
-<label>Zoom<input id="z" type="range" min="0.6" max="2.5" step="0.05" value="1" class="w"></label>
-<label>Mover para os lados<input id="x" type="range" min="-150" max="150" value="0" class="w"></label>
-<label>Mover para cima e baixo<input id="y" type="range" min="-150" max="150" value="0" class="w"></label>
-<h2>Minhas bordas</h2>
-<label>Carregar outra moldura (PNG ou WebP com fundo transparente)<input id="nova" type="file" accept="image/png,image/webp" class="w"></label>
-<label>Abertura do centro<input id="furo" type="range" min="0" max="220" value="170" class="w"></label>
-<div id="minhas" class="gal"></div>
-<h2>72 bordas</h2>
-<div id="galeria" class="gal"></div>
-<label>Movimento gravado no token (o mais suave)<select id="mov"><option value="">Nenhum</option><option>Flutuar</option><option>Respirar</option><option>Pulsar</option><option>Balançar</option><option>Tremer</option></select></label>
-<button id="baixar" class="w">Baixar o arquivo</button>
-<button id="salvar" class="w">Salvar na biblioteca</button>
-<h2>Animar token selecionado</h2>
-<select id="dir" aria-label="Direção">
-<option value="0">Direção: direita →</option><option value="180">Esquerda ←</option><option value="-90">Cima ↑</option><option value="90">Baixo ↓</option>
-<option value="-45">Cima e direita ↗</option><option value="-135">Cima e esquerda ↖</option><option value="45">Baixo e direita ↘</option><option value="135">Baixo e esquerda ↙</option></select>
-<select id="modo" aria-label="Duração"><option value="">Tocar uma vez</option><option value="1">Permanente (até parar)</option></select>
-<select id="ms" aria-label="Velocidade"><option value="2400">Lenta</option><option value="1600" selected>Normal</option><option value="900">Rápida</option></select>
-<div class="a" id="anim" style="margin-top:8px"></div>
-<button id="parar" class="w">Parar animação</button>
-<script type="module" src="./painel.js?v=8"></script></body></html>
+<div id="aviso" role="status">Selecione um token e marque as animações.</div>
+<div class="l"><button id="am">Movimentos</button><button id="ae">Efeitos</button></div>
+<div id="roda"></div>
+<div class="l"><button id="ant" aria-label="Página anterior">◀</button><span id="pag"></span><button id="prox" aria-label="Próxima página">▶</button></div>
+<div id="lista"></div>
+<div class="l"><select id="dir" aria-label="Direção"><option value="0">→</option><option value="180">←</option><option value="-90">↑</option><option value="90">↓</option><option value="-45">↗</option><option value="-135">↖</option><option value="45">↘</option><option value="135">↙</option></select>
+<select id="ms" aria-label="Velocidade"><option value="2600">Lenta</option><option value="1600" selected>Normal</option><option value="900">Rápida</option></select></div>
+<div class="l"><button id="fixo">Deixar permanente</button><button id="parar">Parar tudo</button></div>
+<div class="l"><button id="pausar">Pausar / retomar cena</button><button id="som">Ligar som</button></div>
+<h3>Predefinições</h3><div id="predef"></div>
+<div class="l"><input id="nome" placeholder="Nome" aria-label="Nome da predefinição"><button id="guardar">Salvar marcadas</button></div>
+<h3>Trajetória</h3>
+<div class="l"><select id="estilo" aria-label="Tipo de movimento"></select><select id="vel" aria-label="Velocidade do trajeto"><option value="1">Devagar</option><option value="2" selected>Normal</option><option value="4">Rápido</option><option value="7">Muito rápido</option></select></div>
+<div class="l"><select id="fim" aria-label="No fim"><option value="parar">No fim: parar</option><option value="voltar">No fim: ir e voltar</option><option value="circular">No fim: dar a volta</option></select>
+<select id="lado" aria-label="Orientação"><option value="">Não virar</option><option value="espelhar">Espelhar (vista de lado)</option><option value="girar">Girar (vista de cima)</option></select></div>
+<div class="l"><select id="pausa" aria-label="Parada nos pontos"><option value="0">Sem parada nos pontos</option><option value="2">Esperar 2 s</option><option value="5">Esperar 5 s</option><option value="10">Esperar 10 s</option></select></div>
+<div class="l"><button id="trajeto">Desenhar trajetória</button></div>
+<h3>Cidade viva</h3>
+<div class="l"><select id="raio" aria-label="Distância"><option value="2">Perto (2)</option><option value="4" selected>Médio (4)</option><option value="8">Longe (8)</option></select></div>
+<div class="l"><button id="passear">Passear</button><button id="patrulha">Patrulhar</button><button id="parado">Parado vivo</button></div>
+<script type="module" src="./painel.js?v=11"></script></body></html>

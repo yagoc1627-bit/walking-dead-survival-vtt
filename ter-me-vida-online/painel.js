@@ -1,108 +1,94 @@
-import { OBR, KEY, ANIMS, tocar } from "./anims.js?v=8";
-import { buildImageUpload } from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
-import { TIPOS, quadro } from "./bordas.js?v=8";
-import { MOLDURAS } from "./molduras.js?v=8";
+import { OBR, KEY, ANIMS, EFEITOS, CANAL, PAUSA, tocar } from "./anims.js?v=11";
+import { PASSOS } from "./passos.js?v=11";
+import { ROTA, OPCOES, FERRAMENTA } from "./rota.js?v=11";
+import { ligar, desligar, tocarSom } from "./sons.js?v=11";
 const $ = (id) => document.getElementById(id), avisar = (t) => ($("aviso").textContent = t);
-const cv = $("cv"), g = cv.getContext("2d"), DUR = 3000;
-let img = null, nome = "Token", gravando = 0, propria = null;
+const VIDA = "ter-me-vida-online/vida", escolhidas = new Set();
+let lista = Object.keys(ANIMS), pagina = 0;
 
-for (const t of Object.keys(TIPOS)) $("tipo").add(new Option(t, t));
-const cores = () => {
-  $("cor").length = 0;
-  [0,1,2,3].forEach((i) => $("cor").add(new Option(i,i)));
-};
-cores();
-const pintar = (p) => quadro(g, img, $("tipo").value, TIPOS[$("tipo").value][$("cor").value], p, { z:+$("z").value, x:+$("x").value, y:+$("y").value, furo:+$("furo").value, mov:$("mov").value }, propria);
-(function loop(agora) { pintar(((gravando ? agora - gravando : agora) / DUR) % 1); requestAnimationFrame(loop); })(0);
-
-const marcarSel = (lista, i) => [...lista.children].forEach((e,j) => e.setAttribute("aria-pressed", i===j));
-function galeria() {
-  $("galeria").replaceChildren();
-  Object.entries(TIPOS).forEach(([t, lista]) => lista.forEach((cor, c) => {
-    const b = document.createElement("button"), m = document.createElement("canvas");
-    m.width = m.height = 128;
-    const x = m.getContext("2d"); x.scale(.25,.25); quadro(x, null, t, cor, .2);
-    b.append(m, `${t} ${c+1}`);
-    b.setAttribute("aria-pressed", "false");
-    b.onclick = () => {
-      $("tipo").value = t; $("cor").value = c; propria = null;
-      for (const o of $("galeria").children) o.setAttribute("aria-pressed", o === b);
-      cv.scrollIntoView({ block: "center" });
-    };
-    $("galeria").append(b);
+function desenhar() {
+  const total = Math.ceil(lista.length / 8), tocarBt = document.createElement("button");
+  tocarBt.id = "tocar"; tocarBt.textContent = "Tocar";
+  tocarBt.onclick = async () => {
+    if (!escolhidas.size) return avisar("Marque pelo menos uma animação.");
+    for (const i of await selecionados()) tocar(i, [...escolhidas], +$("dir").value, +$("ms").value);
+  };
+  $("roda").replaceChildren(tocarBt, ...lista.slice(pagina*8, pagina*8+8).map((n, i) => {
+    const b = document.createElement("button"), a = i*Math.PI/4 - Math.PI/2;
+    b.textContent = n; b.style.left = 112 + Math.cos(a)*84 + "px"; b.style.top = 112 + Math.sin(a)*84 + "px";
+    b.setAttribute("aria-pressed", escolhidas.has(n));
+    b.onclick = () => { escolhidas.has(n) ? escolhidas.delete(n) : escolhidas.add(n); desenhar(); };
+    return b;
   }));
+  $("pag").textContent = `${pagina+1}/${total}`;
+  $("lista").textContent = [...escolhidas].join(" + ");
+  $("ant").onclick = () => { pagina = (pagina+total-1) % total; desenhar(); };
+  $("prox").onclick = () => { pagina = (pagina+1) % total; desenhar(); };
 }
-galeria();
-
-function incluir(im, nome) {
-  const b = document.createElement("button"), m = new Image();
-  m.src = im.src; m.style.width = "100%"; b.append(m, nome);
-  b.onclick = () => { propria = im; cv.scrollIntoView({ block: "center" }); };
-  $("minhas").append(b); return b;
-}
-for (let i = 1; i <= 6; i++) {
-  const im = new Image();
-  im.onload = () => incluir(im, "Minha " + i);
-  im.src = MOLDURAS[i - 1];
-}
-$("nova").onchange = (e) => {
-  const file = e.target.files[0]; if (!file) return;
-  const im = new Image();
-  im.onload = () => incluir(im, file.name).click();
-  im.onerror = () => avisar("Não consegui abrir essa moldura.");
-  im.src = URL.createObjectURL(file);
-};
-
-$("arq").onchange = async (e) => {
-  const file = e.target.files[0]; if (!file) return;
-  try { img = await createImageBitmap(file); nome = file.name.replace(/\.[^.]+$/, ""); avisar("Imagem carregada."); }
-  catch { avisar("Não consegui abrir esse arquivo. Use PNG, JPG ou WebP."); }
-};
-
-const exportar = async (baixar) => {
-  if (!img) return avisar("Envie uma imagem primeiro.");
-  const tipo = ["video/webm;codecs=vp9","video/webm;codecs=vp8"].find((t) => window.MediaRecorder?.isTypeSupported(t));
-  if (!tipo) return avisar("Este navegador não grava WebM. Use Chrome ou Edge no computador.");
-  $("salvar").disabled = $("baixar").disabled = true; avisar("Gravando a borda, deixe este painel aberto…");
-  try {
-    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: tipo, videoBitsPerSecond: 4_000_000 });
-    const partes = [];
-    rec.ondataavailable = (e) => partes.push(e.data);
-    const fim = new Promise((r) => (rec.onstop = r));
-    gravando = performance.now(); rec.start();
-    setTimeout(() => rec.stop(), DUR); await fim; gravando = 0;
-    const file = new File(partes, `${nome}-borda.webm`, { type: "video/webm" });
-    if (baixar) {
-      const l = document.createElement("a"); l.href = URL.createObjectURL(file); l.download = file.name; l.click();
-      avisar("Arquivo gerado."); $("salvar").disabled = $("baixar").disabled = false; return;
-    }
-    const upload = buildImageUpload(file).name(nome)
-      .grid({ dpi: $("mov").value ? 378 : 420, offset: { x: 256, y: 256 } }).build();
-    await OBR.assets.uploadImages([upload], "CHARACTER");
-    avisar("Enviado. Confirme a pasta na janela do Owlbear.");
-  } catch (e) { gravando = 0; avisar("Não foi possível salvar: " + (e?.message || e?.error?.message || "erro")); }
-  $("salvar").disabled = $("baixar").disabled = false;
-};
-$("salvar").onclick = () => exportar(false);
-$("baixar").onclick = () => exportar(true);
+$("am").onclick = () => { lista = Object.keys(ANIMS); pagina = 0; desenhar(); };
+$("ae").onclick = () => { lista = Object.keys(EFEITOS); pagina = 0; desenhar(); };
+desenhar();
 
 async function selecionados() {
   const ids = await OBR.player.getSelection();
   if (!ids?.length) { avisar("Selecione um token no mapa primeiro."); return []; }
   return OBR.scene.items.getItems(ids);
 }
-const marcar = (itens, v) => OBR.scene.items.updateItems(itens, (d) => {
-  for (const i of d) { if (v) i.metadata[KEY] = v; else delete i.metadata[KEY]; }
-});
-
-for (const n of Object.keys(ANIMS)) {
-  const b = document.createElement("button"); b.textContent = n;
-  b.onclick = async () => {
-    const itens = await selecionados(); if (!itens.length) return;
-    const graus = Number($("dir").value), ms = Number($("ms").value);
-    if ($("modo").value) { await marcar(itens, { nome: n, graus, ms }); avisar(n + " permanente. O mestre precisa estar na sala."); }
-    else for (const i of itens) tocar(i, n, graus, ms);
-  };
-  $("anim").append(b);
+async function marcar(chave, valor, texto) {
+  const itens = await selecionados(); if (!itens.length) return;
+  await OBR.scene.items.updateItems(itens, (d) => {
+    for (const i of d) {
+      delete i.metadata[KEY]; delete i.metadata[VIDA]; delete i.metadata[ROTA];
+      if (chave) i.metadata[chave] = chave === VIDA ? { ...valor, cx: i.position.x, cy: i.position.y } : valor;
+    }
+  });
+  avisar(texto);
 }
-$("parar").onclick = async () => { const i = await selecionados(); if (i.length) { await marcar(i, null); avisar("Animação parada."); } };
+$("fixo").onclick = () => escolhidas.size
+  ? marcar(KEY, { nomes: [...escolhidas], graus: +$("dir").value, ms: +$("ms").value }, "Permanente. O mestre precisa estar na sala.")
+  : avisar("Marque pelo menos uma animação.");
+$("parar").onclick = () => marcar(null, null, "Animações paradas.");
+for (const modo of ["passear", "patrulha", "parado"])
+  $(modo).onclick = () => marcar(VIDA, { modo, raio: +$("raio").value, graus: +$("dir").value }, "Cidade viva ligada. O mestre precisa estar na sala.");
+for (const n of Object.keys(PASSOS)) $("estilo").add(new Option(n, n));
+const salvar = () => OBR.player.setMetadata({ [OPCOES]: { estilo: $("estilo").value, fim: $("fim").value, vel: +$("vel").value, lado: $("lado").value, pausa: +$("pausa").value } });
+$("trajeto").onclick = async () => { await salvar(); await OBR.tool.activateTool(FERRAMENTA); avisar("No mapa: toque no token, toque nos pontos e dê dois toques no último."); };
+OBR.onReady(() => { for (const id of ["estilo","fim","vel","lado","pausa"]) $(id).onchange = salvar; });
+
+$("pausar").onclick = async () => {
+  if ((await OBR.player.getRole()) !== "GM") return avisar("Só o mestre pode pausar a cena.");
+  const pausa = !(await OBR.scene.getMetadata())[PAUSA];
+  await OBR.scene.setMetadata({ [PAUSA]: pausa });
+  avisar(pausa ? "Cena pausada." : "Cena retomada.");
+};
+let comSom = false;
+$("som").onclick = async () => {
+  comSom = !comSom; if (comSom) await ligar(); else desligar();
+  $("som").setAttribute("aria-pressed", comSom); $("som").textContent = comSom ? "Som ligado" : "Ligar som";
+};
+OBR.onReady(() => OBR.broadcast.onMessage(CANAL, (e) => tocarSom(e.data.som ?? e.data.tipo)));
+
+const CHAVE = "tmvo-predef";
+let prontas = [
+  { nome: "Ataque de fogo", nomes: ["Investida","Explosão"], graus: 0, ms: 1600 },
+  { nome: "Golpe de raio", nomes: ["Golpe","Raio"], graus: 0, ms: 1600 },
+  { nome: "Cura", nomes: ["Flutuar","Cura"], graus: 0, ms: 2600 },
+];
+try { prontas = JSON.parse(localStorage.getItem(CHAVE)) || prontas; } catch {}
+function listar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(prontas)); } catch {}
+  $("predef").replaceChildren(...prontas.map((pr, i) => {
+    const linha = document.createElement("div"), usar = document.createElement("button"), apagar = document.createElement("button");
+    linha.className = "l"; usar.textContent = pr.nome; apagar.textContent = "✕"; apagar.style.flex = "0 0 36px";
+    apagar.ariaLabel = "Apagar " + pr.nome;
+    usar.onclick = async () => { for (const t of await selecionados()) tocar(t, pr.nomes, pr.graus, pr.ms); };
+    apagar.onclick = () => { prontas.splice(i, 1); listar(); };
+    linha.append(usar, apagar); return linha;
+  }));
+}
+$("guardar").onclick = () => {
+  if (!escolhidas.size) return avisar("Marque as animações na roda antes de salvar.");
+  prontas.push({ nome: $("nome").value.trim() || [...escolhidas].join(" + "), nomes: [...escolhidas], graus: +$("dir").value, ms: +$("ms").value });
+  $("nome").value = ""; listar();
+};
+listar();

@@ -1,4 +1,4 @@
-import { OBR } from "./anims.js?v=8";
+import { OBR } from "./anims.js?v=11";
 import { buildEffect } from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
 
 const SKSL = `
@@ -37,6 +37,41 @@ half4 main(float2 co) {
     float onda = sin(g*11.0 + p*30.0)*0.05 + sin(g*7.0 - p*22.0)*0.04;
     v = smoothstep(0.2, 0.0, abs(r - 0.62 - onda)) * sin(p*3.14159);
     cor = mix(float3(1.0,0.15,0.0), float3(1.0,0.85,0.2), v);
+  } else if (tipo > 5.5 && tipo < 6.5) {   // cura
+    for (int i = 0; i < 10; i++) {
+      float n = float(i), k = fract(p*1.3 + h(n));
+      float2 d = q - float2((h(n+2.0)-0.5)*1.2, 0.6 - k*1.2);
+      float cruz = max(step(abs(d.x),0.025)*step(abs(d.y),0.08), step(abs(d.y),0.025)*step(abs(d.x),0.08));
+      v += cruz*sin(k*3.14159);
+    }
+    v += smoothstep(0.1,0.0,abs(r-0.6))*0.4; v *= sin(p*3.14159); cor = float3(0.45,1.0,0.55);
+  } else if (tipo > 6.5 && tipo < 7.5) {   // raio
+    float t = floor(p*8.0);
+    float x = sin(q.y*9.0+t*4.0)*0.09 + sin(q.y*23.0+t*7.0)*0.05;
+    v = (smoothstep(0.08,0.0,abs(q.x-x))*step(q.y,0.15) + smoothstep(0.45,0.0,length(q))*0.7)*fim;
+    cor = mix(float3(0.45,0.55,1.0), float3(1.0), v);
+  } else if (tipo > 7.5 && tipo < 8.5) {   // gelo
+    float pontas = pow(abs(cos(g*8.0)),6.0)*0.3 + 0.45;
+    v = smoothstep(0.08,0.0,r - pontas*min(1.0,p*3.0))*smoothstep(0.2,0.55,r)*min(1.0,fim*2.0)*0.85;
+    cor = mix(float3(0.3,0.7,1.0), float3(1.0), smoothstep(0.35,0.75,r));
+  } else if (tipo > 8.5 && tipo < 9.5) {   // explosão
+    float borda = p*0.8 + sin(g*9.0+p*8.0)*0.06 + sin(g*5.0)*0.07;
+    v = smoothstep(0.12,0.0,r-borda)*fim;
+    cor = mix(float3(1.0,0.95,0.6), float3(0.9,0.2,0.0), clamp(r/max(borda,0.01)+p*0.4,0.0,1.0));
+  } else if (tipo > 9.5 && tipo < 10.5) {  // escudo
+    v = (smoothstep(0.06,0.0,abs(r-0.72)) + smoothstep(0.72,0.3,r)*0.12 + step(r,0.72)*smoothstep(0.93,1.0,sin(q.x*14.0)*sin(q.y*14.0))*0.5)*sin(p*3.14159);
+    cor = float3(0.35,0.8,1.0);
+  } else if (tipo > 10.5 && tipo < 11.5) { // veneno
+    for (int i = 0; i < 16; i++) {
+      float n = float(i), k = fract(p*1.5 + h(n));
+      float2 d = q - float2((h(n+5.0)-0.5)*1.1, 0.55 - k);
+      v = max(v, smoothstep(0.025,0.0,abs(length(d)-0.03-0.05*h(n+9.0)))*(1.0-k));
+    }
+    v *= sin(p*3.14159); cor = float3(0.6,1.0,0.15);
+  } else if (tipo > 11.5) {                // trevas
+    float onda = sin(g*6.0 - p*14.0 + r*9.0)*0.5+0.5;
+    v = smoothstep(0.85,0.2,r)*(0.35+0.65*onda)*sin(p*3.14159);
+    cor = float3(0.22,0.05,0.32);
   } else {                   // brilho
     for (int i = 0; i < 14; i++) {
       float n = float(i), a = h(n)*6.283;
