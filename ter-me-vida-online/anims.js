@@ -1,5 +1,6 @@
 import OBR from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
 export { OBR };
+import { PASSOS } from "./passos.js?v=11";
 export const KEY = "ter-me-vida-online/anim";
 const s = Math.sin, c = Math.cos, PI = Math.PI;
 const suave = (x) => x * x * (3 - 2 * x);
@@ -31,8 +32,19 @@ export const ANIMS = {
   "Fúria": (p) => { const e = 1+.3*arco(p,0,1); return [s(p*90)*.05, c(p*70)*.04, 0, s(p*60)*4, e, e]; },
   "Teleporte": (p) => { const some = t(p,0,.3)-t(p,.45,.75); return [1.2*(t(p,.35,.4)-t(p,.85,.95)), 0, 0, 360*some, Math.max(.05,1-some), 1+.5*arco(p,0,.3)]; },
   "Comemorar": (p) => { const h = Math.abs(s(p*PI*3)); return [0,0,h*.5*(1-p*.4),360*t(p,.66,.98),1+.15*(1-h)*(1-p),1-.15*(1-h)*(1-p)]; },
+  "Serpentear": (p) => [t(p,0,.5)-t(p,.5,1), .3*s(p*PI*6)*arco(p,0,1), 0, 14*s(p*PI*6), 1, 1],
+  "Espiral": (p) => [.8*arco(p,0,1)*c(p*PI*4), .8*arco(p,0,1)*s(p*PI*4), 0, 360*t(p,0,1), 1, 1],
+  "Crescer": (p) => { const e = 1+.8*(t(p,0,.3)-t(p,.75,1)); return [0,0,0,0,e,e]; },
+  "Encolher": (p) => { const e = 1-.55*(t(p,0,.3)-t(p,.75,1)); return [0,0,0,0,e,e]; },
 };
 
+// os mesmos passos também tocam parados, pela roda
+for (const [nome, passo] of Object.entries(PASSOS)) if (!ANIMS[nome]) ANIMS[nome] = (p) => {
+  const [alto, giro, x, y] = passo(p*2), forca = Math.min(1, p*8, (1-p)*8);
+  return [0, 0, alto*forca, giro*forca*2.5, 1+(x-1)*forca, 1+(y-1)*forca];
+};
+
+export const ESTADO = { pausa: false }, PAUSA = "ter-me-vida-online/pausa";
 export const CANAL = "ter-me-vida-online/fx";
 // [momento, tipo, distância à frente em quadrados, tamanho, duração em ms]
 const FX = {
@@ -49,29 +61,38 @@ const FX = {
   "Pulsar": [[.1,5,0,2.4,900]],
 };
 
-export async function tocar(item, nome, graus, ms) {
-  const f = ANIMS[nome], dpi = await OBR.scene.grid.getDpi(), r = graus*PI/180;
+export const EFEITOS = { "Corte":[0,3], "Impacto":[1,2.4], "Poeira":[2,2.6], "Tiro":[3,4], "Aura de fogo":[4,2.6], "Brilho":[5,2.8], "Cura":[6,2.6], "Raio":[7,3], "Gelo":[8,2.8], "Explosão":[9,3.4], "Escudo":[10,2.4], "Veneno":[11,2.6], "Trevas":[12,3] };
+
+// junta vários movimentos e efeitos no mesmo token
+export async function tocar(item, nomes, graus, ms) {
+  const movs = nomes.filter((n) => ANIMS[n]), dpi = await OBR.scene.grid.getDpi(), r = graus*PI/180;
+  const enviar = (quando, tipo, frente, tam, dura) => setTimeout(() => OBR.broadcast.sendMessage(CANAL, {
+    tipo, ang: r, ms: dura, lado: tam*dpi,
+    x: item.position.x + frente*c(r)*dpi, y: item.position.y + frente*s(r)*dpi,
+  }, { destination: "ALL" }), quando*ms);
+  for (const n of nomes) {
+    if (EFEITOS[n]) enviar(0, EFEITOS[n][0], 0, EFEITOS[n][1], Math.max(700, ms*.7));
+    else for (const fx of FX[n] || []) enviar(...fx);
+  }
+  const espera = (x) => new Promise((ok) => setTimeout(ok, x));
+  if (!movs.length) return espera(ms);
   const [atualizar, parar] = await OBR.interaction.startItemInteraction(item);
-  const aplicar = ([frente, lado, alto, giro, ex, ey]) => atualizar((d) => {
-    d.position = { x: item.position.x + (frente*c(r) - lado*s(r))*dpi, y: item.position.y + (frente*s(r) + lado*c(r) - alto)*dpi };
-    const g = ["Girar","Cair","Teleporte","Comemorar"].includes(nome) ? giro : giro*.4;
-    if (nome !== "Teleporte") { ex = 1 + (ex-1)*.6; ey = 1 + (ey-1)*.6; }
-    d.rotation = item.rotation + g;
-    d.scale = { x: item.scale.x*ex, y: item.scale.y*ey };
-  });
-  // cada quadro espera o anterior terminar, para não acumular atraso
   const inicio = performance.now();
-  for (const [quando, tipo, frente, tam, dura] of FX[nome] || []) setTimeout(() => {
-    OBR.broadcast.sendMessage(CANAL, {
-      tipo, ang: r, ms: dura, lado: tam*dpi,
-      x: item.position.x + frente*c(r)*dpi, y: item.position.y + frente*s(r)*dpi,
-    }, { destination: "ALL" });
-  }, quando*ms);
   try {
-    for (let p = 0; p < 1; ) {
+    for (let p = 0; p < 1 && !ESTADO.pausa; ) {
       p = Math.min(1, (performance.now() - inicio) / ms);
-      await aplicar(p < 1 ? f(p) : [0,0,0,0,1,1]);
-      await new Promise((r) => setTimeout(r, 16));
+      let frente = 0, lado = 0, alto = 0, giro = 0, ex = 1, ey = 1;
+      if (p < 1) for (const n of movs) {
+        const [f, l, h, g, x, y] = ANIMS[n](p);
+        frente += f; lado += l; alto += h; ex *= x; ey *= y;
+        giro += ["Girar","Cair","Teleporte","Comemorar","Espiral"].includes(n) ? g : g*.4;
+      }
+      await atualizar((d) => {
+        d.position = { x: item.position.x + (frente*c(r) - lado*s(r))*dpi, y: item.position.y + (frente*s(r) + lado*c(r) - alto)*dpi };
+        d.rotation = item.rotation + giro;
+        d.scale = { x: item.scale.x*ex, y: item.scale.y*ey };
+      });
+      await espera(20);
     }
   } finally { parar(); }
 }
