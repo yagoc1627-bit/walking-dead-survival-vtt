@@ -33,16 +33,40 @@ export const ANIMS = {
   "Comemorar": (p) => { const h = Math.abs(s(p*PI*3)); return [0,0,h*.5*(1-p*.4),360*t(p,.66,.98),1+.15*(1-h)*(1-p),1-.15*(1-h)*(1-p)]; },
 };
 
+export const CANAL = "ter-me-vida-online/fx";
+// [momento, tipo, distância à frente em quadrados, tamanho, duração em ms]
+const FX = {
+  "Investida": [[.36,1,1.3,2.4,450], [.25,2,0,2,600]],
+  "Golpe": [[.32,0,.6,3,380], [.4,1,1.2,1.8,350]],
+  "Recuo (dano)": [[.02,1,0,2.4,450]],
+  "Esquiva": [[.1,2,0,2.2,600]],
+  "Disparo": [[.3,3,2,4,300]],
+  "Salto": [[.2,2,0,2,500], [.74,2,1,3,700]],
+  "Cair": [[.3,2,-.3,2.8,800]],
+  "Fúria": [[0,4,0,2.6,1500]],
+  "Teleporte": [[.1,5,0,2.6,600], [.5,5,1.2,2.6,600]],
+  "Comemorar": [[.3,5,0,3,900]],
+  "Pulsar": [[.1,5,0,2.4,900]],
+};
+
 export async function tocar(item, nome, graus, ms) {
   const f = ANIMS[nome], dpi = await OBR.scene.grid.getDpi(), r = graus*PI/180;
   const [atualizar, parar] = await OBR.interaction.startItemInteraction(item);
   const aplicar = ([frente, lado, alto, giro, ex, ey]) => atualizar((d) => {
     d.position = { x: item.position.x + (frente*c(r) - lado*s(r))*dpi, y: item.position.y + (frente*s(r) + lado*c(r) - alto)*dpi };
-    d.rotation = item.rotation + giro;
+    const g = ["Girar","Cair","Teleporte","Comemorar"].includes(nome) ? giro : giro*.4;
+    if (nome !== "Teleporte") { ex = 1 + (ex-1)*.6; ey = 1 + (ey-1)*.6; }
+    d.rotation = item.rotation + g;
     d.scale = { x: item.scale.x*ex, y: item.scale.y*ey };
   });
   // cada quadro espera o anterior terminar, para não acumular atraso
   const inicio = performance.now();
+  for (const [quando, tipo, frente, tam, dura] of FX[nome] || []) setTimeout(() => {
+    OBR.broadcast.sendMessage(CANAL, {
+      tipo, ang: r, ms: dura, lado: tam*dpi,
+      x: item.position.x + frente*c(r)*dpi, y: item.position.y + frente*s(r)*dpi,
+    }, { destination: "ALL" });
+  }, quando*ms);
   try {
     for (let p = 0; p < 1; ) {
       p = Math.min(1, (performance.now() - inicio) / ms);

@@ -1,6 +1,8 @@
-import { OBR, KEY, ANIMS, tocar } from "./anims.js?v=6";
+import { OBR, KEY, ANIMS, tocar, CANAL } from "./anims.js?v=8";
+import { mostrar } from "./efeitos.js?v=8";
 // só o mestre reproduz as animações permanentes, para não duplicar
 OBR.onReady(() => {
+  OBR.broadcast.onMessage(CANAL, (e) => mostrar(e.data).catch(console.error));
   const ocupados = new Set();
   setInterval(async () => {
     try {

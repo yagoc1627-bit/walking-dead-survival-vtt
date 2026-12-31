@@ -1,7 +1,7 @@
-import { OBR, KEY, ANIMS, tocar } from "./anims.js?v=6";
+import { OBR, KEY, ANIMS, tocar } from "./anims.js?v=8";
 import { buildImageUpload } from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
-import { TIPOS, quadro } from "./bordas.js?v=6";
-import { MOLDURAS } from "./molduras.js?v=6";
+import { TIPOS, quadro } from "./bordas.js?v=8";
+import { MOLDURAS } from "./molduras.js?v=8";
 const $ = (id) => document.getElementById(id), avisar = (t) => ($("aviso").textContent = t);
 const cv = $("cv"), g = cv.getContext("2d"), DUR = 3000;
 let img = null, nome = "Token", gravando = 0, propria = null;
@@ -12,7 +12,7 @@ const cores = () => {
   [0,1,2,3].forEach((i) => $("cor").add(new Option(i,i)));
 };
 cores();
-const pintar = (p) => quadro(g, img, $("tipo").value, TIPOS[$("tipo").value][$("cor").value], p, { z:+$("z").value, x:+$("x").value, y:+$("y").value, furo:+$("furo").value }, propria);
+const pintar = (p) => quadro(g, img, $("tipo").value, TIPOS[$("tipo").value][$("cor").value], p, { z:+$("z").value, x:+$("x").value, y:+$("y").value, furo:+$("furo").value, mov:$("mov").value }, propria);
 (function loop(agora) { pintar(((gravando ? agora - gravando : agora) / DUR) % 1); requestAnimationFrame(loop); })(0);
 
 const marcarSel = (lista, i) => [...lista.children].forEach((e,j) => e.setAttribute("aria-pressed", i===j));
@@ -65,7 +65,7 @@ const exportar = async (baixar) => {
   if (!tipo) return avisar("Este navegador não grava WebM. Use Chrome ou Edge no computador.");
   $("salvar").disabled = $("baixar").disabled = true; avisar("Gravando a borda, deixe este painel aberto…");
   try {
-    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: tipo, videoBitsPerSecond: 2_500_000 });
+    const rec = new MediaRecorder(cv.captureStream(30), { mimeType: tipo, videoBitsPerSecond: 4_000_000 });
     const partes = [];
     rec.ondataavailable = (e) => partes.push(e.data);
     const fim = new Promise((r) => (rec.onstop = r));
@@ -77,7 +77,7 @@ const exportar = async (baixar) => {
       avisar("Arquivo gerado."); $("salvar").disabled = $("baixar").disabled = false; return;
     }
     const upload = buildImageUpload(file).name(nome)
-      .grid({ dpi: 420, offset: { x: 256, y: 256 } }).build();
+      .grid({ dpi: $("mov").value ? 378 : 420, offset: { x: 256, y: 256 } }).build();
     await OBR.assets.uploadImages([upload], "CHARACTER");
     avisar("Enviado. Confirme a pasta na janela do Owlbear.");
   } catch (e) { gravando = 0; avisar("Não foi possível salvar: " + (e?.message || e?.error?.message || "erro")); }
